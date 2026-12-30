@@ -1,0 +1,77 @@
+/* Purpose icons sidebar */
+.sidebar { flex-direction: row; width: 318px; }
+.purpose-rail {
+  width: 68px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 4px;
+  background: var(--bg);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.purpose-rail::-webkit-scrollbar { display: none; }
+.sidebar-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.purpose-btn {
+  width: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 2px 5px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+}
+.purpose-btn:hover { background: var(--surface-2); color: var(--text); }
+.purpose-btn.active { background: var(--surface-2); border-color: var(--accent); color: var(--accent-hover); }
+.purpose-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--surface-2);
+}
+.purpose-btn.active .purpose-icon { background: rgba(108, 140, 255, 0.18); }
+.purpose-icon svg { width: 21px; height: 21px; }
+.purpose-label {
+  font-size: 9.5px;
+  line-height: 1.15;
+  text-align: center;
+  max-width: 58px;
+  overflow-wrap: anywhere;
+}
+.purpose-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px 2px;
+}
+.purpose-head-icon { width: 26px; height: 26px; display: grid; place-items: center; color: var(--accent-hover); }
+.purpose-head-icon svg { width: 22px; height: 22px; }
+.purpose-head-text { display: flex; flex-direction: column; min-width: 0; }
+.purpose-head-text b { font-size: 14px; color: var(--text); font-weight: 600; }
+.purpose-head-text small { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 768px) {
+  .sidebar { width: min(92vw, 360px); max-width: 360px; }
+  .purpose-rail { width: 64px; padding-top: 8px; }
+  .purpose-btn { width: 56px; }
+}
+@media (max-height: 760px) {
+  .purpose-rail { gap: 2px; padding: 6px 4px; }
+  .purpose-btn { padding: 4px 2px 3px; }
+  .purpose-icon { width: 30px; height: 30px; }
+}
+
+/* Phone app: keep the lower icons reachable above the Add to Home Screen prompt. */
+@media (max-width: 768px) {
+  body:has(#novaA2hs) .purpose-rail { padding-bottom: 380px; }
+}

@@ -560,7 +560,8 @@ function clearFeed() {
 
 async function loadSessions() {
   const r = await fetch("/api/sessions");
-  const sessions = await r.json();
+  let sessions = await r.json();
+  if (window.NovaPurpose) sessions = window.NovaPurpose.filter(sessions);
   if (!Array.isArray(sessions)) return;
   const list = $("sessionList");
   if (list.querySelector(".session-rename-input")) return; // don't interrupt an inline rename
@@ -1223,6 +1224,7 @@ function regenerateLastReply() {
 
 async function selectSession(sid) {
   state.sessionId = sid;
+  if (window.NovaPurpose) window.NovaPurpose.syncToSession(sid);
   await loadSessions();
   const r = await fetch(`/api/sessions/${sid}/messages`);
   const msgs = await r.json();
@@ -2157,7 +2159,17 @@ async function sendMessage(opts = null) {
     const resp = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+      body: JSON.stringify(window.NovaPurpose ? window.NovaPurpose.decorate({
+        session_id: state.sessionId,
+        message: text,
+        screen_context: screenCtx || null,
+        attachment_id: attachCtx ? attachCtx.id : null,
+        attachment_ids: attachCtx && attachCtx.moreAttachments ? pendingAttachmentList(attachCtx).map((x) => x.id) : null,
+        live_screen: liveOn,
+        live_client_id: liveOn ? liveShare.clientId : null,
+        regenerate: regen,
+        resume_file_task: !!(opts && opts.resumeFileTask),
+      }) : {
         session_id: state.sessionId,
         message: text,
         screen_context: screenCtx || null,
@@ -2192,6 +2204,7 @@ async function sendMessage(opts = null) {
 
         if (ev.type === "session") {
           state.sessionId = ev.session_id;
+          if (window.NovaPurpose) window.NovaPurpose.afterSend(ev.session_id);
           if (ev.file_task_job) {
             const controller = activeController;
             controller.fileTaskSession = ev.session_id;
