@@ -2347,3 +2347,9 @@ html, body {
   body:has(#memoryDrawer:not(.hidden)) .reminder-pills,
   body:has(#remindersDrawer:not(.hidden)) .reminder-pills { right: 336px; }
 }
+
+/* Narrow phones: put the live-call microphone list on its own row so the device name is not cut off. */
+@media (max-width: 420px) {
+  .call-mic-row { flex-wrap: wrap; }
+  .call-mic-row select { flex: 1 1 100%; }
+}
