@@ -50,6 +50,6 @@
 }
 
 @media (max-width: 768px) {
-  .done-unread-badge { top: calc(112px + env(safe-area-inset-top)); }
+  .done-unread-badge { top: auto; right: auto; left: 50%; transform: translateX(-50%); bottom: calc(190px + env(safe-area-inset-bottom)); }
   body:has(#novaA2hs) .reminder-pills { bottom: calc(365px + env(safe-area-inset-bottom)); }
 }
