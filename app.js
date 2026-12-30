@@ -3156,7 +3156,8 @@ function connectReminderEvents() {
 
 syncReminderAlerts();
 refreshPendingReminders();
-connectReminderEvents();
+if (window.NovaPhone && window.NovaPhone.ready) window.NovaPhone.ready.then(connectReminderEvents);
+else connectReminderEvents();
 setInterval(renderReminderPills, 1000);
 setInterval(refreshPendingReminders, 3000);
 setInterval(syncReminderAlerts, 10000);
