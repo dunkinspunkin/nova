@@ -1,0 +1,50 @@
+#phoneLogin {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0e0f12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+}
+#phoneLogin form { width: min(360px, 100%); display: flex; flex-direction: column; gap: 12px; }
+#phoneLogin h2 { margin: 0; color: #fff; }
+#phoneLogin p { color: #c9cdd6; margin: 0; }
+#phoneLogin input, #phoneLogin button {
+  min-height: 48px;
+  font-size: 18px;
+  border-radius: 14px;
+  border: 1px solid #343844;
+  padding: 0 14px;
+}
+#phoneLogin button { background: #6d5efc; color: white; border: 0; font-weight: 700; }
+#novaA2hs {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(190px + env(safe-area-inset-bottom));
+  z-index: 80;
+  background: #1b1d24;
+  color: #f4f5f7;
+  border: 1px solid #343844;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+}
+#novaA2hs p { margin: 4px 0; font-size: 13px; }
+#novaA2hs button { min-height: 40px; margin-right: 8px; border-radius: 12px; padding: 0 12px; }
+.phone-pin-value { font-size: 28px; letter-spacing: 0.12em; font-weight: 800; }
+@media (max-width: 768px) {
+  html, body { height: 100dvh; overflow-x: hidden; }
+  .composer, .input-bar, form.composer {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  #chatInput { min-height: 48px; font-size: 16px; }
+  #sendBtn, .btn-tool, #cameraBtn { min-width: 44px; min-height: 44px; }
+  .topbar { padding-top: env(safe-area-inset-top); }
+}
+
+@media (max-width: 768px) {
+  .reminder-pills { bottom: calc(196px + env(safe-area-inset-bottom)); }
+}

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" data-phone-app="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Nova</title>
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./nova-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./nova-192.png" />
+  <link rel="apple-touch-icon" href="./nova-180.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#0e0f12" />
+  <meta name="application-name" content="Nova" />
+  <link rel="stylesheet" href="./style.css?v=20261231-filetasks4" />
+  <link rel="stylesheet" href="./phone.css" />
+  <script src="./phone-bridge.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <button id="newChatBtn" class="btn-primary full-width">+ New Chat</button>
+        <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" type="button" title="Hide sidebar" aria-label="Hide sidebar" aria-expanded="true" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 4.5v15" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 9.5L13 12l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div id="sessionList" class="session-list"></div>
+    </aside>
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Open chats" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+        <button id="sidebarExpandBtn" class="sidebar-expand-btn hidden" type="button" title="Show sidebar" aria-label="Show sidebar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 4.5v15" stroke="currentColor" stroke-width="1.7"/><path d="M13 9.5l2.5 2.5-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="brand">
+          <span id="statusDot" class="status-dot offline" title="Checking model..."></span>
+          <h1 id="aiName">Nova</h1>
+          <span id="statusLabel" class="status-label">Connecting...</span>
+        </div>
+        <button id="mobileNewChatBtn" class="mobile-newchat-btn" type="button" title="New Chat">+ New Chat</button>
+        <div class="topbar-actions">
+          <button id="voiceToggleBtn" class="voice-pill" type="button" title="Voice replies are off. Click to turn on." aria-pressed="false">
+            <svg class="voice-pill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5H4z" fill="currentColor"/><path class="voice-wave" d="M15.2 9a4 4 0 0 1 0 6M17.6 6.8a7 7 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="voice-mute" d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span class="voice-pill-label">Voice: Off</span>
+            <span class="voice-pill-switch" aria-hidden="true"><span class="voice-pill-knob"></span></span>
+          </button>
+          <button id="memoryBtn" class="btn-ghost" title="Long-term Memory">Memory</button>
+          <button id="remindersBtn" class="btn-ghost" title="Reminders">Reminders</button>
+          <button id="settingsBtn" class="btn-icon" title="Settings" aria-label="Settings">&#9881;</button>
+        </div>
+      </header>
+
+      <section id="chatFeed" class="chat-feed">
+        <div id="emptyState" class="empty-state">
+          <h2 id="welcomeTitle">Hey Kismet</h2>
+          <p>Local, fast, and ready. Chat, talk by voice, share your screen, generate images, run commands, or set reminders.</p>
+        </div>
+      </section>
+
+      <footer class="composer-wrap">
+        <div id="screenPreviewBar" class="screen-preview-bar hidden">
+          <img id="screenPreviewImg" class="screen-preview-thumb" alt="Screen capture preview" />
+          <div class="screen-preview-info">
+            <div class="screen-preview-title">Screen attached</div>
+            <div id="screenPreviewMeta" class="screen-preview-meta"></div>
+          </div>
+          <button id="clearScreenBtn" class="btn-icon" type="button" title="Remove screen capture">&times;</button>
+        </div>
+        <div id="attachPreviewBar" class="attach-preview-bar hidden" aria-live="polite"></div>
+        <div class="composer">
+          <button id="attachBtn" class="btn-tool icon-tool" type="button" title="Attach files" aria-label="Attach files">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5 12 20a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.8 17.6a1.6 1.6 0 0 1-2.3-2.3l7.8-7.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <input id="attachInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,.png,.jpg,.jpeg,.webp,.gif,.bmp,video/mp4,video/quicktime,video/x-matroska,video/webm,video/x-msvideo,.mp4,.mov,.mkv,.webm,.avi,.m4v,.pdf,.txt,.md,.rtf,.doc,.docx,.csv,.json,.py,.js,.ts,.kt,.java,.c,.cpp,.cs,.html,.css,.xml,.yaml,.yml,.log,.zip,.mp3,.wav,.ogg,.flac,.m4a" multiple hidden />
+          <button id="screenBtn" class="btn-tool icon-tool" type="button" title="Share your screen live" aria-label="Share your screen live" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 20.5h7M12 17v3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <span id="liveShareBadge" class="live-share-badge hidden" title="Nova is watching your screen live"><span class="live-dot"></span><span class="live-share-text">Sharing Screen</span><button id="liveShareStopBtn" class="live-share-stop" type="button" title="Stop sharing screen">&times;</button></span>
+          <button id="callBtn" class="btn-tool icon-tool" type="button" title="Start a live call with Nova" aria-label="Start a live call with Nova">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.2l1.6 4-2 1.3a11 11 0 0 0 6.8 6.8l1.3-2 4 1.6v2.2a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </button>
+          <button id="micBtn" class="btn-tool icon-tool" type="button" title="Dictate a message" aria-label="Dictate a message" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span class="mic-pulse" aria-hidden="true"></span>
+          </button>
+          <textarea id="chatInput" rows="1" placeholder="Message..." autocomplete="off"></textarea>
+          <button id="sendBtn" class="btn-send" title="Send (Enter)">Send</button>
+          <button id="stopBtn" class="btn-stop hidden" title="Stop">Stop</button>
+        </div>
+      </footer>
+    <!-- Floating voice control: visible while Nova is speaking or paused -->
+    <button id="voiceFab" class="voice-fab hidden" type="button" title="Pause Nova" aria-label="Pause Nova" aria-pressed="false">
+      <svg class="voice-fab-pause" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="6.4" y="4.8" width="3.8" height="14.4" rx="1.3" fill="#ffffff"/>
+        <rect x="13.8" y="4.8" width="3.8" height="14.4" rx="1.3" fill="#ffffff"/>
+      </svg>
+      <svg class="voice-fab-play" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 5.2v13.6L19.2 12 8 5.2z" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    </button>
+    </main>
+
+
+
+    <!-- Memory Drawer -->
+    <aside id="memoryDrawer" class="drawer hidden">
+      <div class="drawer-header">
+        <h3>Memory</h3>
+        <button class="btn-icon close-drawer" data-target="memoryDrawer">&times;</button>
+      </div>
+      <form id="addMemoryForm" class="drawer-form">
+        <input id="memContent" type="text" placeholder="Add a fact to remember..." required />
+        <div class="drawer-form-row">
+          <select id="memCategory">
+            <option value="general">general</option>
+            <option value="preference">preference</option>
+            <option value="personal">personal</option>
+            <option value="project">project</option>
+          </select>
+          <button type="submit" class="btn-primary small">Save</button>
+        </div>
+      </form>
+      <div id="memoryList" class="drawer-list"></div>
+    </aside>
+
+    <!-- Reminders Drawer -->
+    <aside id="remindersDrawer" class="drawer hidden">
+      <div class="drawer-header">
+        <h3>Reminders</h3>
+        <button class="btn-icon close-drawer" data-target="remindersDrawer">&times;</button>
+      </div>
+      <form id="addReminderForm" class="drawer-form">
+        <input id="remText" type="text" placeholder="Remind me to..." required />
+        <div class="drawer-form-row">
+          <input id="remMinutes" type="number" min="0.5" step="0.5" placeholder="In minutes (e.g. 15)" />
+          <button type="submit" class="btn-primary small">Add</button>
+        </div>
+      </form>
+      <div id="reminderList" class="drawer-list"></div>
+    </aside>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-header">
+        <h3 id="settingsTitle">Settings</h3>
+        <button id="closeSettingsBtn" class="btn-icon" type="button" aria-label="Close settings">&times;</button>
+      </div>
+      <div class="settings-tabs" role="tablist" aria-label="Settings categories">
+<button type="button" role="tab" id="settingsTab-profile" data-settings-tab="profile" aria-controls="settingsPanel-profile" aria-selected="true" tabindex="0">Profile</button>
+<button type="button" role="tab" id="settingsTab-voice" data-settings-tab="voice" aria-controls="settingsPanel-voice" aria-selected="false" tabindex="-1">Voice</button>
+<button type="button" role="tab" id="settingsTab-screen" data-settings-tab="screen" aria-controls="settingsPanel-screen" aria-selected="false" tabindex="-1">Screen &amp; Reminders</button>
+<button type="button" role="tab" id="settingsTab-mcp" data-settings-tab="mcp" aria-controls="settingsPanel-mcp" aria-selected="false" tabindex="-1">Creative MCPs</button>
+<button type="button" role="tab" id="settingsTab-accounts" data-settings-tab="accounts" aria-controls="settingsPanel-accounts" aria-selected="false" tabindex="-1">Accounts</button>
+<button type="button" role="tab" id="settingsTab-web" data-settings-tab="web" aria-controls="settingsPanel-web" aria-selected="false" tabindex="-1">Web tools</button>
+<button type="button" role="tab" id="settingsTab-email" data-settings-tab="email" aria-controls="settingsPanel-email" aria-selected="false" tabindex="-1">Email</button>
+<button type="button" role="tab" id="settingsTab-career" data-settings-tab="career" aria-controls="settingsPanel-career" aria-selected="false" tabindex="-1">Career</button>
+        <button type="button" role="tab" id="settingsTab-skills" data-settings-tab="skills" aria-controls="settingsPanel-skills" aria-selected="false" tabindex="-1">Skills</button>
+        <button type="button" role="tab" id="settingsTab-projects" data-settings-tab="projects" aria-controls="settingsPanel-projects" aria-selected="false" tabindex="-1">Projects</button>
+      </div>
+      <form id="profileForm" class="modal-form">
+        <div id="settingsContent" class="settings-content">
+<section id="settingsPanel-profile" class="settings-panel" role="tabpanel" aria-labelledby="settingsTab-profile">
+<div class="settings-grid">
+<label>
+          <span>Nova name</span>
+          <input id="profName" type="text" placeholder="Nova" required />
+        </label>
+<label>
+          <span>Your Name</span>
+          <input id="profUserName" type="text" placeholder="Kismet" />
+        </label>
+<label>
+          <span>Birthday</span>
+          <input id="profBirthday" type="text" placeholder="December 26" />
+        </label>
+<label>
+          <span>Age (optional)</span>
+          <input id="profAge" type="text" placeholder="Leave blank if unset" />
+        </label>
+</div>
+</section>
+<section id="settingsPanel-voice" class="settings-panel hidden" role="tabpanel" aria-labelledby="settingsTab-voice">
+<div class="settings-field">
+  <label for="micDeviceSelect">Microphone</label>
+  <select id="micDeviceSelect" aria-describedby="micDeviceStatus" style="width:100%">
+    <option value="Microphone (USB2.0 Microphone)">Microphone (USB2.0 Microphone)</option>
+  </select>
+  <div id="micDeviceStatus" class="mcp-note" role="status"></div>
+</div>
+<label>
+          <span>Voice Engine</span>
+          <select id="engineSelect">
+            <option value="supertonic">Supertonic 3</option>
+            <option value="pocket">Pocket TTS</option>
+            <option value="kokoro">Kokoro TTS</option>
+          </select>
+        </label>
+<div class="settings-field">
+  <label for="voiceSelect" id="voiceSelectLabel">Voice</label>
+  <div class="voice-test-row">
+    <select id="voiceSelect">
+            <option value="F1">F1</option>
+          </select>
+    <button type="button" id="testVoiceBtn" class="btn-ghost test-voice-btn" title="Play a sample with the selected voice and speed">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg>
+      <span id="testVoiceText">Test Voice</span>
+    </button>
+  </div>
+  <div id="testVoiceError" class="mcp-note mcp-note-error hidden" role="status"></div>
+</div>
+<div class="settings-field">
+  <div class="voice-speed-head">
+    <label for="voiceSpeed">Voice Speed</label>
+    <output id="voiceSpeedValue" for="voiceSpeed">1.0x</output>
+  </div>
+  <input id="voiceSpeed" type="range" min="0.5" max="2.0" step="0.05" value="1.0" aria-valuetext="1.0x" />
+  <div class="voice-speed-limits" aria-hidden="true"><span>0.5x</span><span>2.0x</span></div>
+</div>
+</section>
+<section id="settingsPanel-screen" class="settings-panel hidden" role="tabpanel" aria-labelledby="settingsTab-screen">
+<label>
+          <span>Screen sharing monitor</span>
+          <select id="screenMonitorSelect">
+            <option value="follow">Follow active window</option>
+          </select>
+        </label>
+<label>
+          <span>Reminder popup position</span>
+          <select id="reminderPopupPosition">
+            <option value="top-right">Top right</option>
+            <option value="top-left">Top left</option>
+          </select>
+        </label>
+<label>
+          <span>Camera for video calls</span>
+          <select id="callCameraSelect"><option value="">Logitech BRIO (video only)</option></select>
+        </label>
+<label class="reminder-speak-row">
+          <span>Speak reminders aloud</span>
+          <input id="reminderSpeakToggle" type="checkbox" role="switch" checked />
+        </label>
+<label class="reminder-speak-row">
+          <span>Notify when Nova finishes a task</span>
+          <input id="doneNotifyToggle" type="checkbox" role="switch" checked />
+        </label>
+<label class="code-roots-row">
+          <span>Code tools: allowed project folders (one per line)</span>
+          <textarea id="codeRootsInput" rows="3" spellcheck="false"></textarea>
+        </label>
+</section>
+<section id="settingsPanel-mcp" class="settings-panel hidden" role="tabpanel" aria-labelledby="settingsTab-mcp">
+<div id="mcpSection" class="mcp-section">
+          <div class="mcp-header">
+            <span class="mcp-title">Creative MCPs</span>
+            <button type="button" id="refreshMcpBtn" class="btn-ghost btn-xs">Refresh</button>
+          </div>
+          <div id="mcpList" class="mcp-list">
+            <div class="mcp-empty">Loading MCP status...</div>
+          </div>
+        </div>
+</section>
+<section id="settingsPanel-accounts" class="settings-panel hidden" role="tabpanel" aria-labelledby="settingsTab-accounts">
+  <div class="mcp-section">
+    <div class="mcp-header">
+      <span class="mcp-title">Saved Site Logins (Windows Credential Manager)</span>
+    </div>
+    <p class="mcp-note" style="margin:0 0 10px;">Stored locally in Windows Credential Manager. Passwords are never shown, logged, or sent to the model.</p>
+    <div class="settings-grid" style="margin-bottom:8px;">
+      <label>
+        <span>Site</span>
+        <input id="acctSite" type="text" list="acctSiteList" placeholder="crunchyroll, gmail, netflix..." autocomplete="off" />
+        <datalist id="acctSiteList">
+          <option value="crunchyroll"></option>
+          <option value="gmail"></option>
+          <option value="youtube"></option>
+          <option value="netflix"></option>
+          <option value="github"></option>
+        </datalist>
+      </label>
+      <label>
+        <span>Email / Username</span>
+        <input id="acctUser" type="text" placeholder="you@example.com" autocomplete="off" />
+      </label>
+      <label style="grid-column: 1 / -1;">
+        <span>Password</span>
+        <input id="acctPass" type="password" placeholder="Stored only in Windows Credential Manager" autocomplete="new-password" />
+      </label>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+      <button type="button" id="saveAccountBtn" class="btn-primary btn-xs">Save Login</button>
+      <span id="acctStatus" class="mcp-note hidden" role="status"></span>
+    </div>
+    <div id="acctList" class="mcp-list">
+      <div class="mcp-empty">No saved logins yet.</div>
+    </div>
+  </div>
+</section>
+<section id="settingsPanel-web" class="settings-panel hidden" role="tabpanel" aria-labelledby="settingsTab-web">
+<p class="mcp-note">API keys are optional and stored only in Windows Credential Manager. Without keys, Nova uses free search and page fetching. Leave a key field blank to keep its saved key. A monthly cap of 0 disables that provider.</p>
+<div id="webProviders">
+<div class="web-provider"><div class="web-provider-head"><strong>Perplexity</strong><span class="mcp-note">Primary search</span></div>
+<div class="settings-field"><label for="web-key-perplexity">API key</label><div class="web-key-row"><input id="web-key-perplexity" type="password" autocomplete="new-password" spellcheck="false" placeholder="Not set (optional)" /><button type="button" class="btn-ghost btn-xs" data-web-remove="perplexity" hidden>Remove</button></div></div>
+<div class="web-usage-row"><label for="web-cap-perplexity">Monthly cap</label><input id="web-cap-perplexity" type="number" min="0" max="1000000" step="1" inputmode="numeric" /><span id="web-usage-perplexity" class="web-usage"></span></div></div>
+<div class="web-provider"><div class="web-provider-head"><strong>Tavily</strong><span class="mcp-note">Fallback search</span></div>
+<div class="settings-field"><label for="web-key-tavily">API key</label><div class="web-key-row"><input id="web-key-tavily" type="password" autocomplete="new-password" spellcheck="false" placeholder="Not set (optional)" /><button type="button" class="btn-ghost btn-xs" data-web-remove="tavily" hidden>Remove</button></div></div>
+<div class="web-usage-row"><label for="web-cap-tavily">Monthly cap</label><input id="web-cap-tavily" type="number" min="0" max="1000000" step="1" inputmode="numeric" /><span id="web-usage-tavily" class="web-usage"></span></div></div>
+<div class="web-provider"><div class="web-provider-head"><strong>Brave</strong><span class="mcp-note">Fallback search</span></div>
+<div class="settings-field"><label for="web-key-brave">API key</label><div class="web-key-row"><input id="web-key-brave" type="password" autocomplete="new-password" spellcheck="false" placeholder="Not set (optional)" /><button type="button" class="btn-ghost btn-xs" data-web-remove="brave" hidden>Remove</button></div></div>
+<div class="web-usage-row"><label for="web-cap-brave">Monthly cap</label><input id="web-cap-brave" type="number" min="0" max="1000000" step="1" inputmode="numeric" /><span id="web-usage-brave" class="web-usage"></span></div></div>
+<div class="web-provider"><div class="web-provider-head"><strong>DuckDuckGo</strong><span class="mcp-note">Free fallback search</span></div>
+<div class="web-usage-row"><label for="web-cap-duckduckgo">Monthly cap</label><input id="web-cap-duckduckgo" type="number" min="0" max="1000000" step="1" inputmode="numeric" /><span id="web-usage-duckduckgo" class="web-usage"></span></div></div>
+<div class="web-provider"><div class="web-provider-head"><strong>Firecrawl</strong><span class="mcp-note">Primary page fetch · 1,000 free credits/month</span></div>
+<div class="settings-field"><label for="web-key-firecrawl">API key</label><div class="web-key-row"><input id="web-key-firecrawl" type="password" autocomplete="new-password" spellcheck="false" placeholder="Not set (optional)" /><button type="button" class="btn-ghost btn-xs" data-web-remove="firecrawl" hidden>Remove</button></div></div>
+<div class="web-usage-row"><label for="web-cap-firecrawl">Monthly credit cap</label><input id="web-cap-firecrawl" type="number" min="0" max="1000000" step="1" inputmode="numeric" /><span id="web-usage-firecrawl" class="web-usage"></span></div></div>
+<div class="web-provider"><div class="web-provider-head"><strong>Jina Reader</strong><span class="mcp-note">Free fallback page fetch</span></div>
+<div class="web-usage-row"><label for="web-cap-jina">Monthly cap</label><input id="web-cap-jina" type="number" min="0" max="1000000" step="1" inputmode="numeric" /><span id="web-usage-jina" class="web-usage"></span></div></div>
+<div class="web-provider"><div class="web-provider-head"><strong>Local extractor</strong><span class="mcp-note">Final fallback page fetch</span></div>
+<div class="web-usage-row"><label for="web-cap-local">Monthly cap</label><input id="web-cap-local" type="number" min="0" max="1000000" step="1" inputmode="numeric" /><span id="web-usage-local" class="web-usage"></span></div></div>
+</div>
+<p id="webMonth" class="mcp-note"></p>
+<div class="settings-field"><label for="webCacheTtl">Cache duration (hours, 6–24)</label><input id="webCacheTtl" type="number" min="6" max="24" step="1" value="12" /></div>
+<div class="web-key-row"><button type="button" id="webSaveBtn" class="btn-primary btn-xs">Save Web tools</button><span id="webStatus" class="mcp-note" role="status"></span></div>
+</section>
+<section id="settingsPanel-email" class="settings-panel hidden" role="tabpanel" aria-labelledby="settingsTab-email">
+  <div class="mcp-section">
+    <div class="mcp-header"><span class="mcp-title">Gmail (local, via app password)</span></div>
+    <p class="mcp-note" style="margin:0 0 10px;">Nova reads, drafts, and sends through Gmail directly from this PC. The app password is stored only in Windows Credential Manager and is never shown, logged, or sent to the model. Nova never sends an email unless you click Send on a draft or say "send it" while the draft is showing.</p>
+    <ol class="gmail-guide">
+      <li>Turn on 2-Step Verification for your Google account if it isn't on yet.</li>
+      <li>Open <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a>.</li>
+      <li>Type a name like "Nova" and click Create.</li>
+      <li>Copy the 16-letter password Google shows.</li>
+      <li>Paste it below with your email address and click Save, then Test Connection.</li>
+      <li>If connecting fails, check that IMAP is on in Gmail: Settings &gt; See all settings &gt; Forwarding and POP/IMAP.</li>
+    </ol>
+    <div class="settings-grid" style="margin-bottom:8px;">
+      <label><span id="gmailEmailLabel">Email address</span><input id="gmailEmail" type="email" placeholder="you@example.com" autocomplete="off" /></label>
+      <label><span>App password</span><input id="gmailAppPassword" type="password" placeholder="16-letter app password (leave blank to keep the saved one)" autocomplete="new-password" /></label>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+      <button type="button" id="gmailSaveBtn" class="btn-primary btn-xs">Save</button>
+      <span id="gmailStatus" class="mcp-note hidden" role="status"></span>
+    </div>
+    <div id="gmailAccounts" class="mcp-list"><div class="mcp-empty">No email account connected yet.</div></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap;">
+      <label for="gmailPoll" class="mcp-note">New-mail notifications (off by default): check every</label>
+      <select id="gmailPoll"><option value="0">Off</option><option value="2">2 min</option><option value="5">5 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select>
+      <button type="button" id="gmailPollSave" class="btn-ghost btn-xs">Apply</button>
+    </div>
+  </div>
+</section>
+
+<section id="settingsPanel-career" class="settings-panel hidden career-settings" role="tabpanel" aria-labelledby="settingsTab-career">
+  <div class="mcp-section">
+    <div class="mcp-header"><span class="mcp-title">Career profile</span></div>
+    <p class="mcp-note" id="careerSource" style="margin:0 0 10px;"></p>
+    <p class="mcp-note" style="margin:0 0 10px;">Nova uses only what is written here for job fit checks, tailored resumes, cover letters, application forms, and interview prep. One item per line in the lists. Experience format: Title | Company | Start - End, then one bullet per line starting with "-".</p>
+    <div class="settings-grid">
+      <label><span>Full name</span><input id="career_name" type="text" /></label>
+      <label><span>Goes by</span><input id="career_preferred_name" type="text" /></label>
+      <label><span>Location</span><input id="career_location" type="text" /></label>
+      <label><span>Email</span><input id="career_email" type="text" /></label>
+      <label><span>Phone</span><input id="career_phone" type="text" /></label>
+      <label><span>LinkedIn</span><input id="career_linkedin" type="text" /></label>
+    </div>
+    <label><span>Headline</span><input id="career_headline" type="text" /></label>
+    <label><span>Summary</span><textarea id="career_summary"></textarea></label>
+    <label><span>Skills</span><textarea id="career_skills"></textarea></label>
+    <label><span>Tools</span><textarea id="career_tools"></textarea></label>
+    <label><span>Methodologies</span><textarea id="career_methodologies"></textarea></label>
+    <label><span>Experience</span><textarea id="career_experience" style="min-height:180px"></textarea></label>
+    <label><span>Achievements</span><textarea id="career_achievements"></textarea></label>
+    <label><span>Education</span><textarea id="career_education"></textarea></label>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <button type="button" id="careerSaveBtn" class="btn-primary btn-xs">Save career profile</button>
+      <button type="button" id="careerRebuildBtn" class="btn-ghost btn-xs">Rebuild from newest resume</button>
+      <span id="careerStatus" class="mcp-note hidden" role="status"></span>
+    </div>
+    <div class="mcp-header" style="margin-top:14px;"><span class="mcp-title">Application tracker</span></div>
+    <div id="careerTracker" class="mcp-list"></div>
+  </div>
+</section>
+
+<section id="settingsPanel-skills" class="settings-panel hidden" role="tabpanel" aria-labelledby="settingsTab-skills">
+  <div class="mcp-section">
+    <div class="mcp-header"><span class="mcp-title">Drafts</span></div>
+    <p class="mcp-note" style="margin:0;">Nova won't use a draft skill until you approve it. Click a skill to see its steps.</p>
+    <div id="skillsStatus" class="mcp-note mcp-note-error" role="status"></div>
+    <div id="skillsDraftList" class="mcp-list"></div>
+  </div>
+  <div class="mcp-section">
+    <div class="mcp-header"><span class="mcp-title">Approved</span></div>
+    <div id="skillsApprovedList" class="mcp-list"></div>
+  </div>
+</section>
+
+<section id="settingsPanel-projects" class="settings-panel hidden" role="tabpanel" aria-labelledby="settingsTab-projects">
+  <div class="mcp-section">
+    <div class="mcp-header"><span class="mcp-title">Projects</span></div>
+    <p class="mcp-note" style="margin:0 0 10px;">COO-provided project knowledge, kept separate from your personal memories. Ask Nova about any project, or say "Nova, rescan" with a project name to refresh its folder snapshot.</p>
+    <div id="projectsList" class="mcp-list"></div>
+  </div>
+</section>
+
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelSettingsBtn" class="btn-ghost">Cancel</button>
+          <button type="submit" class="btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reminder alerts (stay until dismissed) and active countdown pills -->
+  <div id="reminderAlerts" class="reminder-alerts" aria-live="assertive"></div>
+  <div id="reminderPills" class="reminder-pills" aria-live="polite"></div>
+
+  <div id="callOverlay" class="call-overlay hidden" role="dialog" aria-modal="true" aria-label="Live call with Nova">
+    <div class="call-card">
+      <div class="call-top">
+        <span id="callLiveBadge" class="call-live-badge"><span id="callMicBadge" class="call-badge"><span class="live-dot"></span><span>Mic live</span></span><span id="callCamBadge" class="call-badge cam hidden"><span class="live-dot"></span><span>Camera live</span></span><span id="callScreenBadge" class="call-badge screen hidden"><span class="live-dot"></span><span>Screen sharing</span></span><span id="callLookBadge" class="call-badge looking hidden"><span class="live-dot"></span><span>Looking at your screen</span></span></span>
+        <span id="callTimer" class="call-timer">00:00</span>
+        <button id="callCloseBtn" class="btn-icon" type="button" title="End call" aria-label="End call">&times;</button>
+      </div>
+      <div class="call-stage">
+        <div id="callVideoWrap" class="call-video-wrap hidden"><video id="callVideo" class="call-video" playsinline autoplay muted></video></div>
+        <div id="callOrb" class="call-orb" data-state="listening"><span>Nova</span></div>
+        <div id="callState" class="call-state" aria-live="polite">Connecting...</div>
+      </div>
+      <div class="call-captions" aria-live="polite">
+        <div id="callCaptionUser" class="call-caption user hidden"></div>
+        <div id="callCaptionNova" class="call-caption nova hidden"></div>
+      </div>
+      <div id="callError" class="call-error hidden" role="alert"></div>
+      <div class="call-mic-panel">
+        <div class="call-mic-row">
+          <label for="callMicSelect">Microphone</label>
+          <select id="callMicSelect"><option value="Microphone (USB2.0 Microphone)">Microphone (USB2.0 Microphone)</option></select>
+        </div>
+        <div class="call-mic-row">
+          <span class="call-meter-label">Input level</span>
+          <div class="call-meter" role="meter" aria-label="Microphone input level" aria-valuemin="0" aria-valuemax="100"><div id="callMicMeterFill" class="call-meter-fill"></div></div>
+          <span id="callMicClip" class="call-clip">Clip</span>
+        </div>
+      </div>
+      <div class="call-controls">
+        <button id="callMuteBtn" class="call-ctl" type="button" aria-pressed="false"><span>Mute</span></button>
+        <button id="callCamBtn" class="call-ctl" type="button" aria-pressed="false"><span>Camera on</span></button>
+        <button id="callScreenBtn" class="call-ctl" type="button" aria-pressed="true" title="When on, Nova can look at your screen when you ask for help"><span>Share screen: on</span></button>
+        <button id="callEndBtn" class="call-ctl call-end" type="button">End call</button>
+      </div>
+    </div>
+  </div>
+  <script src="./microphone.js?v=20261230-micretry"></script>
+  <script src="./app.js?v=20261231-selffix"></script>
+  <script src="./test-sheet.js?v=20261231-quality2"></script>
+  <script src="./gmail.js?v=20261231-quality2"></script>
+  <script src="./career.js?v=20261230-career"></script>
+  <script src="./live-call.js?v=20261230-nonote"></script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(function () {});</script>
+</body>
+</html>
