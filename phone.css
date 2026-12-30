@@ -53,3 +53,22 @@
   .done-unread-badge { top: auto; right: auto; left: 50%; transform: translateX(-50%); bottom: calc(190px + env(safe-area-inset-bottom)); }
   body:has(#novaA2hs) .reminder-pills { bottom: calc(365px + env(safe-area-inset-bottom)); }
 }
+
+/* Phone composer: keep attach, camera and call on the tool row instead of wrapping. */
+@media (max-width: 768px) {
+  .composer {
+    grid-template-columns: auto auto auto auto auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "input input input input input input input input"
+      "attach screen mic cam call spacer send stop";
+  }
+  #attachBtn { grid-area: attach; }
+  #cameraBtn { grid-area: cam; }
+  #callBtn { grid-area: call; }
+  .composer .icon-tool, #cameraBtn, #sendBtn { min-width: 40px; padding-left: 8px; padding-right: 8px; }
+}
+
+/* Phone drawers cover the full width so chat text is not left clipped beside them. */
+@media (max-width: 768px) {
+  .drawer { width: 100%; max-width: 100%; }
+}

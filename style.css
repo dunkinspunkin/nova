@@ -2340,3 +2340,10 @@ html, body {
     z-index: 60; box-shadow: -8px 0 24px rgba(0, 0, 0, 0.35);
   }
 }
+
+/* Keep reminder pills above the composer, and left of an open Memory or Reminders drawer. */
+@media (min-width: 769px) {
+  .reminder-pills { bottom: 96px; }
+  body:has(#memoryDrawer:not(.hidden)) .reminder-pills,
+  body:has(#remindersDrawer:not(.hidden)) .reminder-pills { right: 336px; }
+}
