@@ -169,6 +169,8 @@
     return state.backend;
   }
 
+  let connectionFailed = false;
+
   async function checkSession() {
     if (!state.backend) {
       showLogin("Nova is not reachable yet.");
@@ -195,6 +197,7 @@
         location.reload();
         return;
       }
+      connectionFailed = true;
       showLogin("Could not reach Nova. It will retry when the PC is back.");
     }
   }
@@ -288,12 +291,26 @@
         addCameraButton();
         checkSession();
       }
-      setInterval(async function () {
+      async function refreshConnection() {
         if (!PAGES) return;
         const before = state.backend;
         await discover(true);
-        if (state.backend && before && state.backend !== before) location.reload();
-      }, 20000);
+        if (state.backend && state.backend !== before) {
+          location.reload();
+          return;
+        }
+        if (connectionFailed && state.backend) {
+          try {
+            const r = await origFetch(state.backend + "/api/phone/status", { cache: "no-store" });
+            if (r.ok) location.reload();
+          } catch (e) {}
+        }
+      }
+      setInterval(refreshConnection, 20000);
+      window.addEventListener("online", refreshConnection);
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") refreshConnection();
+      });
     })()
   };
 })();
