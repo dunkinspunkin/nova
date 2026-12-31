@@ -1222,14 +1222,21 @@ function regenerateLastReply() {
   sendMessage({ regenerate: true, text, userNode });
 }
 
+let doneViewedSession = null;
+
 async function selectSession(sid) {
   state.sessionId = sid;
+  doneViewedSession = null;
   if (window.NovaPurpose) window.NovaPurpose.syncToSession(sid);
   await loadSessions();
   const r = await fetch(`/api/sessions/${sid}/messages`);
   const msgs = await r.json();
   const feed = $("chatFeed");
   feed.innerHTML = "";
+  if (state.sessionId === sid && r.ok) {
+    doneViewedSession = sid;
+    setTimeout(() => syncDoneNotifications(), 0);
+  }
   if (!msgs.length) {
     clearFeed();
     return;
@@ -2258,6 +2265,7 @@ async function sendMessage(opts = null) {
           scrollToBottom();
         } else if (ev.type === "done") {
           sawDone = true;
+          if (ev.session_id && state.sessionId === ev.session_id) doneViewedSession = ev.session_id;
           const undoEvent = (ev.tool_events || []).find((e) => e && e.name === "undo_code" && e.ok);
           if (undoEvent) {
             let previousNode = asst.wrap.previousElementSibling;
@@ -2337,6 +2345,7 @@ async function sendMessage(opts = null) {
           }
         } else if (ev.type === "error") {
           sawError = true;
+          if (state.sessionId) doneViewedSession = state.sessionId;
           rawText += `\n\n**Error:** ${ev.message}`;
           clearTypingIndicator(asst.bubble);
           asst.bubble.innerHTML = renderAssistantMarkdown(rawText);
@@ -3477,6 +3486,7 @@ function appendUserScreenPill(wrap, url, live) {
 
 // ---- Completion notifications ----
 let doneUnread = 0;
+let doneUnreadItems = [];
 
 function applyDoneBadge() {
   const base = (state.profile && state.profile.name) || "Shin Ryujin";
@@ -3488,7 +3498,12 @@ function applyDoneBadge() {
     badge.type = "button";
     badge.id = "doneUnreadBadge";
     badge.className = "done-unread-badge";
-    badge.addEventListener("click", () => reportDoneFocus());
+    badge.addEventListener("click", async () => {
+        const latest = doneUnreadItems[doneUnreadItems.length - 1];
+        if (latest && latest.session_id && !state.streaming) await selectSession(latest.session_id);
+        reportDoneFocus();
+        syncDoneNotifications();
+      });
     document.body.appendChild(badge);
   }
   if (badge) {
@@ -3521,7 +3536,26 @@ async function syncDoneNotifications() {
   try {
     const r = await fetch("/api/notifications/state", { cache: "no-store" });
     if (!r.ok) return;
-    const data = await r.json();
+    let data = await r.json();
+    let items = Array.isArray(data.unread_items) ? data.unread_items : [];
+    // Clear only the replies for the chat that is actually open and visible.
+    if (state.sessionId && !state.streaming && document.visibilityState === "visible" &&
+        doneViewedSession === state.sessionId &&
+        (!$("callOverlay") || $("callOverlay").classList.contains("hidden"))) {
+      const viewed = items.filter((item) => item.session_id === state.sessionId);
+      if (viewed.length) {
+        const read = await fetch("/api/notifications/read", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ session_id: state.sessionId, ids: viewed.map((item) => item.id) }),
+        });
+        if (read.ok) {
+          data = await read.json();
+          items = Array.isArray(data.unread_items) ? data.unread_items : [];
+        }
+      }
+    }
+    doneUnreadItems = items;
     const unread = Number(data.unread || 0);
     if (unread !== doneUnread) {
       doneUnread = unread;
