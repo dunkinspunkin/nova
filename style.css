@@ -890,7 +890,7 @@ button { font-family: var(--font); }
   outline-offset: 3px;
 }
 
-/* Typing indicator while Nova's reply is pending */
+/* Typing indicator while Shin Ryujin's reply is pending */
 .msg.assistant .bubble.typing {
   width: auto;
   max-width: max-content;
@@ -2353,3 +2353,6 @@ html, body {
   .call-mic-row { flex-wrap: wrap; }
   .call-mic-row select { flex: 1 1 100%; }
 }
+
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand-logo { width: 28px; height: 28px; border-radius: 8px; display: block; }

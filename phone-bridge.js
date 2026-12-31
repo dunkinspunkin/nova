@@ -113,7 +113,7 @@
     if (!box) {
       box = document.createElement("div");
       box.id = "phoneLogin";
-      box.innerHTML = '<form id="phoneLoginForm"><h2>Nova</h2><p id="phoneLoginMsg"></p><input id="phonePin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" /><button type="submit">Unlock</button></form>';
+      box.innerHTML = '<form id="phoneLoginForm"><h2>Shin Ryujin</h2><p id="phoneLoginMsg"></p><input id="phonePin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" /><button type="submit">Unlock</button></form>';
       document.body.appendChild(box);
       box.querySelector("#phoneLoginForm").addEventListener("submit", async function (e) {
         e.preventDefault();
@@ -135,13 +135,13 @@
           box.remove();
           location.reload();
         } catch (err) {
-          msg.textContent = "Could not reach Nova. Checking for a new address...";
+          msg.textContent = "Could not reach Shin Ryujin. Checking for a new address...";
           await discover(true);
         }
       });
     }
     const msg = document.getElementById("phoneLoginMsg");
-    if (msg) msg.textContent = message || "Enter the PIN from Nova Settings on the PC.";
+    if (msg) msg.textContent = message || "Enter the PIN from Shin Ryujin Settings on the PC.";
   }
 
   async function discover(force) {
@@ -173,7 +173,7 @@
 
   async function checkSession() {
     if (!state.backend) {
-      showLogin("Nova is not reachable yet.");
+      showLogin("Shin Ryujin is not reachable yet.");
       return;
     }
     if (!state.token) {
@@ -188,7 +188,7 @@
       if (r.status === 401) {
         state.token = "";
         localStorage.removeItem("nova_phone_token");
-        showLogin("Enter the PIN from Nova Settings on the PC.");
+        showLogin("Enter the PIN from Shin Ryujin Settings on the PC.");
       }
     } catch (e) {
       const previous = state.backend;
@@ -198,7 +198,7 @@
         return;
       }
       connectionFailed = true;
-      showLogin("Could not reach Nova. It will retry when the PC is back.");
+      showLogin("Could not reach Shin Ryujin. It will retry when the PC is back.");
     }
   }
 

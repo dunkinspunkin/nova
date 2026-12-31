@@ -1,6 +1,6 @@
 const state = {
   sessionId: null,
-  profile: { name: "Nova", gender: "Female (she/her)", birthday: "December 26", age: "", user_name: "Kismet" },
+  profile: { name: "Shin Ryujin", gender: "Female (she/her)", birthday: "December 26", age: "", user_name: "Kismet" },
   voice: { tts_engine: "supertonic", tts_voice: "F1", tts_speed: 1.0 },
   voiceReplyEnabled: localStorage.getItem("nova_voice_reply") === "1",
   streaming: false,
@@ -311,7 +311,7 @@ function setVoiceFab(mode) {
   const paused = mode === "paused";
   btn.classList.remove("hidden");
   btn.classList.toggle("paused", paused);
-  const label = paused ? "Resume Nova" : "Pause Nova";
+  const label = paused ? "Resume Shin Ryujin" : "Pause Shin Ryujin";
   btn.title = label;
   btn.setAttribute("aria-label", label);
   btn.setAttribute("aria-pressed", paused ? "true" : "false");
@@ -516,8 +516,8 @@ function updateVoiceToggleUI() {
 
 function applyProfileUI(p) {
   state.profile = p;
-  $("aiName").textContent = p.name || "Nova";
-  document.title = p.name || "Nova";
+  $("aiName").textContent = p.name || "Shin Ryujin";
+  document.title = p.name || "Shin Ryujin";
   applyDoneBadge();
   const welcome = $("welcomeTitle");
   if (welcome) welcome.textContent = `Hey ${p.user_name || "Kismet"}`;
@@ -1959,7 +1959,7 @@ async function toggleMicRecording() {
   btn.disabled = true;
   try {
     if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      throw new Error("Open Nova through http://127.0.0.1:9000 or its secure HTTPS link to use the microphone.");
+      throw new Error("Open Shin Ryujin through http://127.0.0.1:9000 or its secure HTTPS link to use the microphone.");
     }
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     d.ctx = new AudioCtx();
@@ -1970,7 +1970,7 @@ async function toggleMicRecording() {
       );
     } catch (err) {
       if (err.name === "NotAllowedError" || err.name === "SecurityError") {
-        throw new Error("Permission was denied. Allow microphone access for Nova in your browser's site settings and in Windows microphone privacy settings, then click Mic again.");
+        throw new Error("Permission was denied. Allow microphone access for Shin Ryujin in your browser's site settings and in Windows microphone privacy settings, then click Mic again.");
       }
       if (err.name === "NotFoundError") throw new Error("No microphone was found. Connect a microphone and click Mic again.");
       throw err;
@@ -2026,7 +2026,7 @@ async function toggleMicRecording() {
 // Typing indicator shown in the empty assistant bubble until the first content arrives
 function showTypingIndicator(bubble) {
   bubble.classList.add("typing");
-  bubble.innerHTML = '<span class="typing-dots" aria-label="Nova is typing"><span></span><span></span><span></span></span>';
+  bubble.innerHTML = '<span class="typing-dots" aria-label="Shin Ryujin is typing"><span></span><span></span><span></span></span>';
 }
 
 function clearTypingIndicator(bubble) {
@@ -2062,7 +2062,7 @@ async function watchFileTask(sid, asst, retryPayload = null, controller = null) 
       if (controller && controller.userStopped) return;
       if (failures >= 12) {
         clearTypingIndicator(asst.bubble);
-        asst.bubble.innerHTML = renderMarkdown("**Error:** Lost connection to Nova. Retry to check for the finished file.");
+        asst.bubble.innerHTML = renderMarkdown("**Error:** Lost connection to Shin Ryujin. Retry to check for the finished file.");
         if (retryPayload) addRetryButton(asst.wrap, { ...retryPayload, fileTaskSid: sid });
         return;
       }
@@ -2278,6 +2278,18 @@ async function sendMessage(opts = null) {
             asst.toolList._toolEvents = Array.isArray(ev.tool_events) ? ev.tool_events : [];
             renderToolGroup(asst.toolList);
           }
+          for (const rejected of (ev.tool_events || [])) {
+            if (!rejected || !rejected.ok || !["reject_change", "gift_reject"].includes(rejected.name)) continue;
+            const rejectedId = rejected.args && rejected.args.pending_id;
+            if (!rejectedId) continue;
+            document.querySelectorAll(".code-diff-card").forEach((card) => {
+              if (card.dataset.pendingId !== String(rejectedId)) return;
+              card.dataset.status = "rejected";
+              card.querySelectorAll(".code-apply-btn, .code-reject-btn").forEach((btn) => { btn.disabled = true; btn.classList.add("hidden"); });
+              const state = card.querySelector(".code-diff-status");
+              if (state) state.textContent = "Rejected";
+            });
+          }
           const doneEvents = Array.isArray(ev.tool_events) ? ev.tool_events : liveImageEvents;
           renderCodeCards(asst.wrap, doneEvents);
           renderPcCards(asst.wrap, doneEvents);
@@ -2340,7 +2352,7 @@ async function sendMessage(opts = null) {
     if (fileTaskSid && !activeController.userStopped) {
       recoveredFileTask = true;
     } else if (timedOut) {
-      asst.bubble.innerHTML = renderMarkdown("**Error:** Nova took too long to answer (no response for 2 minutes).");
+      asst.bubble.innerHTML = renderMarkdown("**Error:** Shin Ryujin took too long to answer (no response for 2 minutes).");
       addRetryButton(asst.wrap, retryPayload);
     } else if (err.name !== "AbortError") {
       asst.bubble.innerHTML = renderMarkdown(`**Error:** ${err.message}`);
@@ -2354,7 +2366,7 @@ async function sendMessage(opts = null) {
     if (idleTimer) clearTimeout(idleTimer);
     clearTypingIndicator(asst.bubble);
     if (!sawDone && !sawError && !timedOut && !asst.bubble.textContent.trim()) {
-      asst.bubble.innerHTML = renderMarkdown("**Error:** The reply stopped before Nova answered.");
+      asst.bubble.innerHTML = renderMarkdown("**Error:** The reply stopped before Shin Ryujin answered.");
       addRetryButton(asst.wrap, retryPayload);
     }
     state.streaming = false;
@@ -3175,7 +3187,7 @@ setInterval(renderReminderPills, 1000);
 setInterval(refreshPendingReminders, 3000);
 setInterval(syncReminderAlerts, 10000);
 
-// Keep long-running Nova windows current without discarding drafts.
+// Keep long-running Shin Ryujin windows current without discarding drafts.
 (() => {
   const current = document.querySelector('meta[name="nova-ui-version"]')?.content;
   if (!current) return;
@@ -3195,7 +3207,7 @@ setInterval(syncReminderAlerts, 10000);
           document.querySelector(".typing")) return;
       location.reload();
     } catch (_) {
-      // Nova may be restarting; try again later.
+      // Shin Ryujin may be restarting; try again later.
     } finally {
       checking = false;
     }
@@ -3467,7 +3479,7 @@ function appendUserScreenPill(wrap, url, live) {
 let doneUnread = 0;
 
 function applyDoneBadge() {
-  const base = (state.profile && state.profile.name) || "Nova";
+  const base = (state.profile && state.profile.name) || "Shin Ryujin";
   const title = doneUnread > 0 ? "(" + doneUnread + ") " + base : (document.title.replace(/^\(\d+\)\s+/, "") || base);
   if (document.title !== title) document.title = title;
   let badge = $("doneUnreadBadge");
@@ -3531,7 +3543,7 @@ async function syncDoneNotifications() {
       reportDoneFocus();
     }
   } catch (_) {
-    // Nova may be restarting.
+    // Shin Ryujin may be restarting.
   } finally {
     doneSyncing = false;
   }
@@ -3986,7 +3998,7 @@ function renderSkillList(container, items, isDraft) {
     const empty = document.createElement("div");
     empty.className = "mcp-empty";
     empty.textContent = isDraft
-      ? "No draft skills yet. When Nova learns a new skill, it shows up here for your approval."
+      ? "No draft skills yet. When Shin Ryujin learns a new skill, it shows up here for your approval."
       : "No approved skills yet. Skills you approve will appear here.";
     container.appendChild(empty);
     return;
@@ -4137,7 +4149,7 @@ async function loadProjectsSettings() {
 
 
 
-// Open chat images in Nova's own enlarged viewer instead of a browser tab.
+// Open chat images in Shin Ryujin's own enlarged viewer instead of a browser tab.
 document.addEventListener("click", (e) => {
   const link = e.target && e.target.closest ? e.target.closest("a.chat-img-link, a.file-card-link") : null;
   if (!link) return;

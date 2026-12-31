@@ -1,4 +1,4 @@
-// Nova live audio / video calls. Self-contained; talks to /api/call/stream.
+// Shin Ryujin live audio / video calls. Self-contained; talks to /api/call/stream.
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -33,7 +33,7 @@
   function setCaption(who, text) {
     const el = $(who === "user" ? "callCaptionUser" : "callCaptionNova");
     if (!el) return;
-    el.textContent = text ? (who === "user" ? "You: " : "Nova: ") + text : "";
+    el.textContent = text ? (who === "user" ? "You: " : "Shin Ryujin: ") + text : "";
     el.classList.toggle("hidden", !text);
   }
 
@@ -58,14 +58,14 @@
 
   function micErrorText(err) {
     if (err && err.novaMic) return err.message;
-    if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")) return "Microphone permission was denied. Allow microphone access for Nova in the browser site settings and in Windows privacy settings, then start the call again.";
+    if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")) return "Microphone permission was denied. Allow microphone access for Shin Ryujin in the browser site settings and in Windows privacy settings, then start the call again.";
     if (err && err.name === "NotFoundError") return "No microphone was found. Connect a microphone and start the call again.";
     if (err && err.name === "NotReadableError") return "The microphone is busy or unavailable. Close other apps using it and try again.";
     return "Could not start the microphone: " + (err && err.message ? err.message : err);
   }
 
   function camErrorText(err) {
-    if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")) return "Camera permission was denied. The audio call continues. Allow camera access for Nova to use video.";
+    if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")) return "Camera permission was denied. The audio call continues. Allow camera access for Shin Ryujin to use video.";
     if (err && (err.name === "NotFoundError" || err.name === "OverconstrainedError")) return "No camera was found. The audio call continues.";
     if (err && err.name === "NotReadableError") return "The camera is busy in another app or unavailable. The audio call continues.";
     return "Could not start the camera: " + (err && err.message ? err.message : err) + ". The audio call continues.";
@@ -203,7 +203,7 @@
     $("callState").textContent = "Connecting...";
     try {
       if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        throw Object.assign(new Error("Open Nova through http://127.0.0.1:9000 or its HTTPS link to use calls."), { name: "SecurityError" });
+        throw Object.assign(new Error("Open Shin Ryujin through http://127.0.0.1:9000 or its HTTPS link to use calls."), { name: "SecurityError" });
       }
       call.micChoice = null;
       await refreshCallMicList();
@@ -299,10 +299,10 @@
       if (call.reconnects < 20) {
         call.reconnects++;
         setState("reconnecting");
-        showError("Connection to Nova was lost. Reconnecting...");
+        showError("Connection to Shin Ryujin was lost. Reconnecting...");
         setTimeout(() => { if (call.active && !call.userEnded) connect(); }, 1000);
       } else {
-        showError("Could not reconnect to Nova. End the call and try again.");
+        showError("Could not reconnect to Shin Ryujin. End the call and try again.");
       }
     };
     ws.onerror = () => {};

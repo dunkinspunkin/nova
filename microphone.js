@@ -1,4 +1,4 @@
-// Shared microphone selection for Nova dictation and live calls.
+// Shared microphone selection for Shin Ryujin dictation and live calls.
 (function () {
   "use strict";
   const DEFAULT_MIC = "Microphone (USB2.0 Microphone)";
@@ -22,7 +22,7 @@
   }
   function report(mode, device, ok) {
     debug.last = { mode, device, ok, time: new Date().toISOString() };
-    console.info("[Nova microphone]", debug.last);
+    console.info("[Shin Ryujin microphone]", debug.last);
     fetch("/api/voice/microphone/log", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -31,7 +31,7 @@
   }
   async function status() {
     const r = await fetch("/api/voice/microphone", { cache: "no-store" });
-    if (!r.ok) throw fail("Could not load Nova's microphone setting. Please try again.");
+    if (!r.ok) throw fail("Could not load Shin Ryujin's microphone setting. Please try again.");
     return r.json();
   }
 
@@ -67,15 +67,15 @@
       const first = await status();
       wanted = first.selected || DEFAULT_MIC;
       if (preferred) wanted = preferred;
-      if (isBrio(wanted)) throw fail("Nova does not use the Logitech Brio microphone. Choose another microphone in Settings > Voice.");
-      const missing = wanted + " is not connected or available. Connect it and try again. Nova will not use another microphone.";
+      if (isBrio(wanted)) throw fail("Shin Ryujin does not use the Logitech Brio microphone. Choose another microphone in Settings > Voice.");
+      const missing = wanted + " is not connected or available. Connect it and try again. Shin Ryujin will not use another microphone.";
       let { cfg, inputs, dev } = await findWanted(wanted);
       if (!cfg.available) throw fail(missing);
       if (!dev) {
         if (inputs.length && inputs.every((d) => !d.label)) {
-          throw fail("Nova needs permission to identify " + wanted + ". Allow microphone access for Nova in the browser site settings, then try again. No other microphone was used.");
+          throw fail("Shin Ryujin needs permission to identify " + wanted + ". Allow microphone access for Shin Ryujin in the browser site settings, then try again. No other microphone was used.");
         }
-        throw fail(wanted + " is connected in Windows, but this browser window does not list it yet. Close and reopen Nova, then start the call again. Nova will not use another microphone.");
+        throw fail(wanted + " is connected in Windows, but this browser window does not list it yet. Close and reopen Shin Ryujin, then start the call again. Shin Ryujin will not use another microphone.");
       }
       for (let attempt = 0; ; attempt++) {
         try {
@@ -111,11 +111,11 @@
       if (err && !err.novaMic) {
         const detail = err && err.message ? " (" + err.message + ")" : "";
         if (err.name === "NotReadableError" || err.name === "AbortError") {
-          err = fail(wanted + " is busy or could not be started" + detail + ". Close other apps or tabs using it, then try again. Nova will not use another microphone.");
+          err = fail(wanted + " is busy or could not be started" + detail + ". Close other apps or tabs using it, then try again. Shin Ryujin will not use another microphone.");
         } else if (err.name === "NotAllowedError" || err.name === "SecurityError") {
-          err = fail("Microphone permission was denied" + detail + ". Allow microphone access for Nova in the browser site settings and in Windows privacy settings, then try again.");
+          err = fail("Microphone permission was denied" + detail + ". Allow microphone access for Shin Ryujin in the browser site settings and in Windows privacy settings, then try again.");
         } else if (err.name === "OverconstrainedError" || err.name === "NotFoundError") {
-          err = fail(wanted + " is not connected or available" + detail + ". Connect it and try again. Nova will not use another microphone.");
+          err = fail(wanted + " is not connected or available" + detail + ". Connect it and try again. Shin Ryujin will not use another microphone.");
         }
       }
       report(mode, wanted + ": " + (err && err.name ? err.name + ": " : "") + (err && err.message ? err.message : err), false);
@@ -157,9 +157,9 @@
     const note = document.getElementById("micDeviceStatus");
     if (!sel || !note || !sel.value) return;
     if (!lastConnected.has(sel.value)) {
-      note.textContent = sel.value + " is not connected. Dictation and calls will wait until it is connected; Nova will not use the camera microphone.";
+      note.textContent = sel.value + " is not connected. Dictation and calls will wait until it is connected; Shin Ryujin will not use the camera microphone.";
     } else {
-      note.textContent = "Nova uses this microphone for dictation and live calls. Changes apply to the next recording or call. The Logitech Brio is used for video only.";
+      note.textContent = "Shin Ryujin uses this microphone for dictation and live calls. Changes apply to the next recording or call. The Logitech Brio is used for video only.";
     }
   }
 

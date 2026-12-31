@@ -42,7 +42,7 @@
   settings.className = "test-sheet-settings";
   settings.innerHTML = `
     <div class="test-sheet-settings-title">Test sheet</div>
-    <div class="mcp-note">Sends each Nova test prompt as a separate message in a new chat and returns a PDF report card. You can also type "run the test sheet" in chat, with a PDF, DOCX, or text sheet attached.</div>
+    <div class="mcp-note">Sends each Shin Ryujin test prompt as a separate message in a new chat and returns a PDF report card. You can also type "run the test sheet" in chat, with a PDF, DOCX, or text sheet attached.</div>
     <button type="button" id="runTestSheetBtn" class="btn-primary">Run test sheet</button>
     <div id="testSheetSettingsError" class="mcp-note" role="alert"></div>`;
   const profile = $("settingsPanel-profile");
@@ -223,7 +223,7 @@
   async function start(attachmentId = null) {
     if (starting) return false;
     if (state.streaming) {
-      showError("Wait for Nova to finish her current reply before starting the test sheet.");
+      showError("Wait for Shin Ryujin to finish her current reply before starting the test sheet.");
       return false;
     }
     starting = true;
@@ -290,7 +290,7 @@
   $("runTestSheetBtn").addEventListener("click", () => start(null));
 
   window.testSheetCommand = async (text, attachment) => {
-    const command = /^\s*(?:(?:hey|ok|okay)[,\s]+)?(?:nova[,\s]+)?(?:please\s+)?(?:(?:can|could)\s+(?:you|u)\s+)?(?:run|start|begin)\s+(?:the\s+|this\s+|my\s+|that\s+)?test(?:ing)?[\s-]*sheet(?:\s+(?:one\s+(?:message\s+)?at\s+a\s+time|message\s+by\s+message|one\s+by\s+one))?(?:\s+please)?[\s.!?]*$/i;
+    const command = /^\s*(?:(?:hey|ok|okay)[,\s]+)?(?:(?:shin\s+ryujin|ryujin|shin\s+ryujin|ryujin|nova)[,\s]+)?(?:please\s+)?(?:(?:can|could)\s+(?:you|u)\s+)?(?:run|start|begin)\s+(?:the\s+|this\s+|my\s+|that\s+)?test(?:ing)?[\s-]*sheet(?:\s+(?:one\s+(?:message\s+)?at\s+a\s+time|message\s+by\s+message|one\s+by\s+one))?(?:\s+please)?[\s.!?]*$/i;
     if (command.test(text)) {
       const ok = await start(attachment ? attachment.id : null);
       if (ok) {

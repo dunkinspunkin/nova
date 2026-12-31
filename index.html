@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Nova</title>
+  <title>Shin Ryujin</title>
   <link rel="icon" href="./favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./nova-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./nova-192.png" />
   <link rel="apple-touch-icon" href="./nova-180.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#0e0f12" />
-  <meta name="application-name" content="Nova" />
+  <meta name="application-name" content="Shin Ryujin" />
   <link rel="stylesheet" href="./style.css?v=20261231-filetasks4" />
   <link rel="stylesheet" href="./phone.css" />
   <link rel="stylesheet" href="./purposes.css?v=20261231-icons" />
@@ -37,7 +37,7 @@
         </button>
         <div class="brand">
           <span id="statusDot" class="status-dot offline" title="Checking model..."></span>
-          <h1 id="aiName">Nova</h1>
+          <img class="brand-logo" src="./nova-32.png" alt="" width="28" height="28" /><h1 id="aiName">Shin Ryujin</h1>
           <span id="statusLabel" class="status-label">Connecting...</span>
         </div>
         <button id="mobileNewChatBtn" class="mobile-newchat-btn" type="button" title="New Chat">+ New Chat</button>
@@ -78,8 +78,8 @@
           <button id="screenBtn" class="btn-tool icon-tool" type="button" title="Share your screen live" aria-label="Share your screen live" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 20.5h7M12 17v3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           </button>
-          <span id="liveShareBadge" class="live-share-badge hidden" title="Nova is watching your screen live"><span class="live-dot"></span><span class="live-share-text">Sharing Screen</span><button id="liveShareStopBtn" class="live-share-stop" type="button" title="Stop sharing screen">&times;</button></span>
-          <button id="callBtn" class="btn-tool icon-tool" type="button" title="Start a live call with Nova" aria-label="Start a live call with Nova">
+          <span id="liveShareBadge" class="live-share-badge hidden" title="Shin Ryujin is watching your screen live"><span class="live-dot"></span><span class="live-share-text">Sharing Screen</span><button id="liveShareStopBtn" class="live-share-stop" type="button" title="Stop sharing screen">&times;</button></span>
+          <button id="callBtn" class="btn-tool icon-tool" type="button" title="Start a live call with Shin Ryujin" aria-label="Start a live call with Shin Ryujin">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.2l1.6 4-2 1.3a11 11 0 0 0 6.8 6.8l1.3-2 4 1.6v2.2a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
           </button>
           <button id="micBtn" class="btn-tool icon-tool" type="button" title="Dictate a message" aria-label="Dictate a message" aria-pressed="false">
@@ -91,8 +91,8 @@
           <button id="stopBtn" class="btn-stop hidden" title="Stop">Stop</button>
         </div>
       </footer>
-    <!-- Floating voice control: visible while Nova is speaking or paused -->
-    <button id="voiceFab" class="voice-fab hidden" type="button" title="Pause Nova" aria-label="Pause Nova" aria-pressed="false">
+    <!-- Floating voice control: visible while Shin Ryujin is speaking or paused -->
+    <button id="voiceFab" class="voice-fab hidden" type="button" title="Pause Shin Ryujin" aria-label="Pause Shin Ryujin" aria-pressed="false">
       <svg class="voice-fab-pause" viewBox="0 0 24 24" aria-hidden="true">
         <rect x="6.4" y="4.8" width="3.8" height="14.4" rx="1.3" fill="#ffffff"/>
         <rect x="13.8" y="4.8" width="3.8" height="14.4" rx="1.3" fill="#ffffff"/>
@@ -167,8 +167,8 @@
 <section id="settingsPanel-profile" class="settings-panel" role="tabpanel" aria-labelledby="settingsTab-profile">
 <div class="settings-grid">
 <label>
-          <span>Nova name</span>
-          <input id="profName" type="text" placeholder="Nova" required />
+          <span>Shin Ryujin name</span>
+          <input id="profName" type="text" placeholder="Shin Ryujin" required />
         </label>
 <label>
           <span>Your Name</span>
@@ -245,7 +245,7 @@
           <input id="reminderSpeakToggle" type="checkbox" role="switch" checked />
         </label>
 <label class="reminder-speak-row">
-          <span>Notify when Nova finishes a task</span>
+          <span>Notify when Shin Ryujin finishes a task</span>
           <input id="doneNotifyToggle" type="checkbox" role="switch" checked />
         </label>
 <label class="code-roots-row">
@@ -301,7 +301,7 @@
   </div>
 </section>
 <section id="settingsPanel-web" class="settings-panel hidden" role="tabpanel" aria-labelledby="settingsTab-web">
-<p class="mcp-note">API keys are optional and stored only in Windows Credential Manager. Without keys, Nova uses free search and page fetching. Leave a key field blank to keep its saved key. A monthly cap of 0 disables that provider.</p>
+<p class="mcp-note">API keys are optional and stored only in Windows Credential Manager. Without keys, Shin Ryujin uses free search and page fetching. Leave a key field blank to keep its saved key. A monthly cap of 0 disables that provider.</p>
 <div id="webProviders">
 <div class="web-provider"><div class="web-provider-head"><strong>Perplexity</strong><span class="mcp-note">Primary search</span></div>
 <div class="settings-field"><label for="web-key-perplexity">API key</label><div class="web-key-row"><input id="web-key-perplexity" type="password" autocomplete="new-password" spellcheck="false" placeholder="Not set (optional)" /><button type="button" class="btn-ghost btn-xs" data-web-remove="perplexity" hidden>Remove</button></div></div>
@@ -329,11 +329,11 @@
 <section id="settingsPanel-email" class="settings-panel hidden" role="tabpanel" aria-labelledby="settingsTab-email">
   <div class="mcp-section">
     <div class="mcp-header"><span class="mcp-title">Gmail (local, via app password)</span></div>
-    <p class="mcp-note" style="margin:0 0 10px;">Nova reads, drafts, and sends through Gmail directly from this PC. The app password is stored only in Windows Credential Manager and is never shown, logged, or sent to the model. Nova never sends an email unless you click Send on a draft or say "send it" while the draft is showing.</p>
+    <p class="mcp-note" style="margin:0 0 10px;">Shin Ryujin reads, drafts, and sends through Gmail directly from this PC. The app password is stored only in Windows Credential Manager and is never shown, logged, or sent to the model. Shin Ryujin never sends an email unless you click Send on a draft or say "send it" while the draft is showing.</p>
     <ol class="gmail-guide">
       <li>Turn on 2-Step Verification for your Google account if it isn't on yet.</li>
       <li>Open <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a>.</li>
-      <li>Type a name like "Nova" and click Create.</li>
+      <li>Type a name like "Shin Ryujin" and click Create.</li>
       <li>Copy the 16-letter password Google shows.</li>
       <li>Paste it below with your email address and click Save, then Test Connection.</li>
       <li>If connecting fails, check that IMAP is on in Gmail: Settings &gt; See all settings &gt; Forwarding and POP/IMAP.</li>
@@ -359,7 +359,7 @@
   <div class="mcp-section">
     <div class="mcp-header"><span class="mcp-title">Career profile</span></div>
     <p class="mcp-note" id="careerSource" style="margin:0 0 10px;"></p>
-    <p class="mcp-note" style="margin:0 0 10px;">Nova uses only what is written here for job fit checks, tailored resumes, cover letters, application forms, and interview prep. One item per line in the lists. Experience format: Title | Company | Start - End, then one bullet per line starting with "-".</p>
+    <p class="mcp-note" style="margin:0 0 10px;">Shin Ryujin uses only what is written here for job fit checks, tailored resumes, cover letters, application forms, and interview prep. One item per line in the lists. Experience format: Title | Company | Start - End, then one bullet per line starting with "-".</p>
     <div class="settings-grid">
       <label><span>Full name</span><input id="career_name" type="text" /></label>
       <label><span>Goes by</span><input id="career_preferred_name" type="text" /></label>
@@ -389,7 +389,7 @@
 <section id="settingsPanel-skills" class="settings-panel hidden" role="tabpanel" aria-labelledby="settingsTab-skills">
   <div class="mcp-section">
     <div class="mcp-header"><span class="mcp-title">Drafts</span></div>
-    <p class="mcp-note" style="margin:0;">Nova won't use a draft skill until you approve it. Click a skill to see its steps.</p>
+    <p class="mcp-note" style="margin:0;">Shin Ryujin won't use a draft skill until you approve it. Click a skill to see its steps.</p>
     <div id="skillsStatus" class="mcp-note mcp-note-error" role="status"></div>
     <div id="skillsDraftList" class="mcp-list"></div>
   </div>
@@ -402,7 +402,7 @@
 <section id="settingsPanel-projects" class="settings-panel hidden" role="tabpanel" aria-labelledby="settingsTab-projects">
   <div class="mcp-section">
     <div class="mcp-header"><span class="mcp-title">Projects</span></div>
-    <p class="mcp-note" style="margin:0 0 10px;">COO-provided project knowledge, kept separate from your personal memories. Ask Nova about any project, or say "Nova, rescan" with a project name to refresh its folder snapshot.</p>
+    <p class="mcp-note" style="margin:0 0 10px;">COO-provided project knowledge, kept separate from your personal memories. Ask Shin Ryujin about any project, or say "Shin Ryujin, rescan" with a project name to refresh its folder snapshot.</p>
     <div id="projectsList" class="mcp-list"></div>
   </div>
 </section>
@@ -420,7 +420,7 @@
   <div id="reminderAlerts" class="reminder-alerts" aria-live="assertive"></div>
   <div id="reminderPills" class="reminder-pills" aria-live="polite"></div>
 
-  <div id="callOverlay" class="call-overlay hidden" role="dialog" aria-modal="true" aria-label="Live call with Nova">
+  <div id="callOverlay" class="call-overlay hidden" role="dialog" aria-modal="true" aria-label="Live call with Shin Ryujin">
     <div class="call-card">
       <div class="call-top">
         <span id="callLiveBadge" class="call-live-badge"><span id="callMicBadge" class="call-badge"><span class="live-dot"></span><span>Mic live</span></span><span id="callCamBadge" class="call-badge cam hidden"><span class="live-dot"></span><span>Camera live</span></span><span id="callScreenBadge" class="call-badge screen hidden"><span class="live-dot"></span><span>Screen sharing</span></span><span id="callLookBadge" class="call-badge looking hidden"><span class="live-dot"></span><span>Looking at your screen</span></span></span>
@@ -429,7 +429,7 @@
       </div>
       <div class="call-stage">
         <div id="callVideoWrap" class="call-video-wrap hidden"><video id="callVideo" class="call-video" playsinline autoplay muted></video></div>
-        <div id="callOrb" class="call-orb" data-state="listening"><span>Nova</span></div>
+        <div id="callOrb" class="call-orb" data-state="listening"><span>Shin Ryujin</span></div>
         <div id="callState" class="call-state" aria-live="polite">Connecting...</div>
       </div>
       <div class="call-captions" aria-live="polite">
@@ -451,7 +451,7 @@
       <div class="call-controls">
         <button id="callMuteBtn" class="call-ctl" type="button" aria-pressed="false"><span>Mute</span></button>
         <button id="callCamBtn" class="call-ctl" type="button" aria-pressed="false"><span>Camera on</span></button>
-        <button id="callScreenBtn" class="call-ctl" type="button" aria-pressed="true" title="When on, Nova can look at your screen when you ask for help"><span>Share screen: on</span></button>
+        <button id="callScreenBtn" class="call-ctl" type="button" aria-pressed="true" title="When on, Shin Ryujin can look at your screen when you ask for help"><span>Share screen: on</span></button>
         <button id="callEndBtn" class="call-ctl call-end" type="button">End call</button>
       </div>
     </div>
