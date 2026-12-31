@@ -520,42 +520,118 @@ function applyProfileUI(p) {
   document.title = p.name || "Shin Ryujin";
   applyDoneBadge();
   const welcome = $("welcomeTitle");
-  if (welcome) welcome.textContent = `Hey ${p.user_name || "Kismet"}`;
+  if (welcome && window.NovaPurpose) window.NovaPurpose.renderWelcome();
+}
+
+let headerHealth = "connecting";
+let headerWorking = false;
+let headerTrackedRequests = 0;
+let activityPolling = false;
+
+function renderHeaderStatus() {
+  const dot = $("statusDot");
+  const lbl = $("statusLabel");
+  const call = window.__novaCall;
+  const localWorking = !!state.streaming || headerTrackedRequests > 0 ||
+    !!(call && call.active && (!call.ready || call.state === "thinking"));
+  let mode, label, text;
+  if (headerHealth === "disconnected") {
+    mode = "offline"; label = "Offline"; text = "Disconnected";
+  } else if (headerHealth === "loading" || headerWorking || localWorking) {
+    mode = "loading"; label = "Working…"; text = "Working…";
+  } else if (headerHealth === "online") {
+    mode = "online"; label = "Online"; text = "Online";
+  } else if (headerHealth === "connecting") {
+    mode = ""; label = "Working…"; text = "Connecting...";
+  } else {
+    mode = "offline"; label = "Offline"; text = "Model offline";
+  }
+  const cls = "status-dot" + (mode ? " " + mode : "");
+  if (dot.className !== cls) dot.className = cls;
+  if (dot.title !== label) {
+    dot.title = label;
+    dot.setAttribute("aria-label", label);
+  }
+  if (lbl.textContent !== text) lbl.textContent = text;
 }
 
 async function pollHealth() {
   try {
     const r = await fetch("/api/health");
+    if (!r.ok) throw new Error("Backend unavailable");
     const data = await r.json();
     if (data.profile) applyProfileUI(data.profile);
     if (data.voice) state.voice = data.voice;
-    const dot = $("statusDot");
-    const lbl = $("statusLabel");
-    dot.className = "status-dot";
-    if (data.llm?.online) {
-      dot.classList.add("online");
-      lbl.textContent = "Online";
-    } else if (data.llm?.status === "loading" || data.llm?.status === "loading model") {
-      dot.classList.add("loading");
-      lbl.textContent = "Loading model...";
-    } else {
-      dot.classList.add("offline");
-      lbl.textContent = "Model offline";
-    }
+    if (data.llm?.online) headerHealth = "online";
+    else if (data.llm?.status === "loading" || data.llm?.status === "loading model") headerHealth = "loading";
+    else headerHealth = "offline";
+    if (typeof data.working === "boolean") headerWorking = data.working;
   } catch {
-    $("statusDot").className = "status-dot offline";
-    $("statusLabel").textContent = "Disconnected";
+    headerHealth = "disconnected";
+    headerWorking = false;
+  }
+  renderHeaderStatus();
+}
+
+async function pollHeaderActivity() {
+  renderHeaderStatus();
+  if (activityPolling || document.visibilityState !== "visible") return;
+  activityPolling = true;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  try {
+    const r = await fetch("/api/activity", { cache: "no-store", signal: controller.signal });
+    if (!r.ok) throw new Error("Backend unavailable");
+    const data = await r.json();
+    headerWorking = !!data.working;
+    if (headerHealth === "disconnected") pollHealth();
+  } catch {
+    headerHealth = "disconnected";
+    headerWorking = false;
+  } finally {
+    clearTimeout(timer);
+    activityPolling = false;
+    renderHeaderStatus();
   }
 }
+
+(() => {
+  const original = window.fetch;
+  window.fetch = function (input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || String(input || "");
+    const method = String((init && init.method) || (typeof input !== "string" && input && input.method) || "GET").toUpperCase();
+    let path = "";
+    try { path = new URL(url, location.href).pathname; } catch {}
+    if (method !== "POST" || !/^\/api\/(voice\/(tts|stt)|upload|screen\/capture)$/.test(path)) {
+      return original.apply(this, arguments);
+    }
+    headerTrackedRequests++;
+    const finish = () => {
+      headerTrackedRequests--;
+      renderHeaderStatus();
+    };
+    try {
+      const result = original.apply(this, arguments);
+      Promise.resolve(result).then(finish, finish);
+      return result;
+    } catch (err) {
+      finish();
+      throw err;
+    }
+  };
+  setInterval(pollHeaderActivity, 1500);
+  setInterval(renderHeaderStatus, 250);
+})();
 
 function clearFeed() {
   const feed = $("chatFeed");
   feed.innerHTML = `
     <div id="emptyState" class="empty-state">
-      <h2 id="welcomeTitle">Hey ${escapeHtml(state.profile.user_name || "Kismet")}</h2>
-      <p>Local, fast, and ready. Chat, talk by voice, share your screen, generate images, run commands, or set reminders.</p>
+      <h2 id="welcomeTitle">What can I do for you today?</h2>
+      <p>Ask me anything. I can chat, create images, write code, help with your PC, or take care of tasks for you.</p>
     </div>
   `;
+  if (window.NovaPurpose) window.NovaPurpose.renderWelcome();
 }
 
 async function loadSessions() {

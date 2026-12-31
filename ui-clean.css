@@ -161,3 +161,38 @@ body:has(.drawer:not(.hidden)) #novaA2hs { display: none; }
 /* Keep floating badges from covering open dialogs. */
 body:has(.modal-backdrop:not(.hidden)) #doneUnreadBadge { display: none; }
 
+
+/* Mode welcome text and header status */
+.brand .status-label { display: none !important; }
+.brand .status-dot { flex: 0 0 auto; }
+.brand .status-dot.loading {
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.55);
+  animation: header-working-pulse 1.4s ease-in-out infinite;
+}
+@keyframes header-working-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.brand-logo { flex: 0 0 auto; }
+.empty-state { max-width: 100%; box-sizing: border-box; }
+.empty-state h2 { overflow-wrap: break-word; max-width: 100%; }
+.empty-state p { overflow-wrap: break-word; }
+.purpose-rail { box-sizing: border-box; overflow-x: hidden; }
+.purpose-btn { box-sizing: border-box; flex-shrink: 0; max-width: 100%; }
+.purpose-label { width: 100%; white-space: normal; overflow-wrap: normal; }
+@media (max-width: 768px) {
+  .empty-state { padding-left: 16px; padding-right: 16px; }
+  .topbar .brand { min-width: 0; gap: 7px; }
+  .topbar .brand h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand .status-dot.loading { animation: none; }
+}
+
+@media (max-width: 768px) {
+  /* Keep the welcome text and mode rail clear of the install prompt. */
+  body:has(#novaA2hs) #chatFeed:has(.empty-state) {
+    box-sizing: border-box;
+    padding-bottom: 350px;
+  }
+  body:has(#novaA2hs) #chatFeed > .empty-state { margin-top: auto; margin-bottom: auto; }
+  body.sidebar-open #novaA2hs { display: none; }
+}

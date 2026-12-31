@@ -73,6 +73,59 @@
     paint();
   }
 
+  const WELCOME = {
+    "general": [
+      "What can I do for you today?",
+      "Ask me anything. I can chat, create images, write code, help with your PC, or take care of tasks for you."
+    ],
+    "images": [
+      "Let's make something beautiful",
+      "I can create pictures, edit images, or draw pixel art and sprites for you."
+    ],
+    "code": [
+      "Let's build something, {name}",
+      "I can write scripts, build apps, or help you find and fix bugs."
+    ],
+    "roleplay": [
+      "Where shall our story go?",
+      "Pick a character or a scene, and let's step into a new story together."
+    ],
+    "family": [
+      "Let's work on the family apps",
+      "I can help you check, update, and improve the apps for your family."
+    ],
+    "pc": [
+      "How can I help with your PC?",
+      "I can look at your files, explain Windows settings, or help sort out a problem."
+    ],
+    "health": [
+      "Let's take good care of you",
+      "I can plan meals, suggest workouts, and help you keep up healthy habits."
+    ],
+    "job": [
+      "Let's land that QA job",
+      "I can find roles, tailor your resume, apply, and handle recruiter emails."
+    ],
+    "gamedev": [
+      "Let's make your next game",
+      "I can help design levels and mechanics, build game worlds, or create assets."
+    ],
+    "ideas": [
+      "Got an idea? Let's build on it",
+      "We can brainstorm, explore new possibilities, and turn them into a simple plan."
+    ]
+  };
+  np.renderWelcome = function () {
+    const empty = document.getElementById("emptyState");
+    if (!empty) return;
+    const copy = WELCOME[np.active] || WELCOME.general;
+    const name = (typeof state !== "undefined" && state.profile && state.profile.user_name) || "Kismet";
+    const title = empty.querySelector("#welcomeTitle");
+    const sub = empty.querySelector("p");
+    if (title) title.textContent = copy[0].replace("{name}", name);
+    if (sub) sub.textContent = copy[1];
+  };
+
   function paint() {
     const p = PURPOSES.find((x) => x.id === np.active) || PURPOSES[0];
     document.querySelectorAll(".purpose-btn").forEach((b) => {
@@ -84,6 +137,7 @@
     if (head) head.innerHTML = `<span class="purpose-head-icon">${svg(p.id)}</span><span class="purpose-head-text"><b>${p.label}</b><small>${p.hint}</small></span>`;
     const btn = document.getElementById("newChatBtn");
     if (btn) btn.textContent = p.id === "general" ? "+ New Chat" : `+ New ${p.label} Chat`;
+    np.renderWelcome();
   }
 
   function select(id, startNew) {
