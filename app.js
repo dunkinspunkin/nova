@@ -3101,7 +3101,7 @@ function showReminderAlert(rem) {
   el.querySelector(".reminder-alert-text").textContent = rem.text;
   const sub = document.createElement("div");
   sub.className = "reminder-alert-sub";
-  if (rem.alert_line) sub.textContent = rem.alert_line;
+  if (rem.alert_line && rem.alert_line !== rem.text) sub.textContent = rem.alert_line;
   el.querySelector(".reminder-alert-body").appendChild(sub);
   const remove = () => {
     reminderUI.alerts.delete(key);
@@ -3133,7 +3133,7 @@ async function syncReminderAlerts() {
       showReminderAlert(a);
       const el = reminderUI.alerts.get(String(a.id));
       const sub = el && el.querySelector(".reminder-alert-sub");
-      if (sub && a.alert_line && sub.textContent !== a.alert_line) sub.textContent = a.alert_line;
+      if (sub && a.alert_line && a.alert_line !== a.text && sub.textContent !== a.alert_line) sub.textContent = a.alert_line;
     }
     for (const [key, el] of Array.from(reminderUI.alerts.entries())) {
       if (!live.has(key)) {
