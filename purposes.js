@@ -188,6 +188,12 @@
   np.afterSend = async function (sid) {
     if (!sid) return;
     if (!np.known.has(sid)) {
+      // Archived chats (Tests) are not in the session list, so look up the stored purpose
+      // instead of stamping the active one over a Roleplay chat.
+      try {
+        const rr = await fetch("/api/roleplay/session/" + encodeURIComponent(sid));
+        if (rr.ok && (await rr.json()).is_roleplay) { np.known.set(sid, "roleplay"); return; }
+      } catch {}
       np.known.set(sid, np.active);
       try {
         await fetch("/api/sessions/" + encodeURIComponent(sid) + "/purpose", {

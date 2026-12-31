@@ -1,0 +1,50 @@
+/* Roleplay Mode */
+.rp-bar { display: flex; gap: 6px; align-items: center; padding: 4px 2px 6px; flex-wrap: wrap; }
+.rp-bar.hidden, .rp-panel.hidden, .rp-panel .hidden { display: none !important; }
+.rp-chip, .rp-btn { font: inherit; font-size: 12.5px; line-height: 1; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); color: inherit; cursor: pointer; }
+.rp-chip { max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp-chip.rp-empty { opacity: .8; border-style: dashed; }
+.rp-btn:hover, .rp-chip:hover { background: rgba(255,255,255,.1); }
+.rp-btn:disabled { opacity: .5; cursor: default; }
+.rp-primary { background: rgba(120, 170, 255, .18); border-color: rgba(120, 170, 255, .35); }
+.rp-panel { position: fixed; inset: 0; z-index: 1200; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; padding: 12px; }
+.rp-panel-card { width: min(560px, 100%); max-height: min(86vh, 760px); display: flex; flex-direction: column; background: #1b1d24; color: #e8e8ee; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; overflow: hidden; }
+.rp-panel-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.rp-tabs { display: flex; gap: 4px; flex: 1; overflow-x: auto; }
+.rp-tabs button { font: inherit; font-size: 12.5px; padding: 6px 9px; border-radius: 8px; border: 0; background: transparent; color: inherit; opacity: .7; cursor: pointer; white-space: nowrap; }
+.rp-tabs button.active { background: rgba(255,255,255,.09); opacity: 1; }
+.rp-close { font-size: 22px; line-height: 1; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.rp-panel-body { padding: 12px; overflow-y: auto; }
+.rp-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.rp-actions-top { margin-top: 0; margin-bottom: 10px; }
+.rp-empty-state { text-align: center; opacity: .7; padding: 26px 8px; margin: 0; }
+.rp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rp-list li { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 10px; background: rgba(255,255,255,.04); }
+.rp-list li.active { outline: 1px solid rgba(120, 170, 255, .5); }
+.rp-name { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+.rp-name small { opacity: .65; font-size: 11.5px; }
+.rp-avatar { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
+.rp-avatar-empty { display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.1); font-weight: 600; }
+.rp-avatar-lg { width: 64px; height: 64px; margin-top: 8px; }
+.rp-field { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; margin-top: 8px; }
+.rp-field input, .rp-field textarea, .rp-field select, .rp-editor textarea { font: inherit; font-size: 14px; color: inherit; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.12); border-radius: 8px; padding: 7px 9px; width: 100%; box-sizing: border-box; resize: vertical; }
+.rp-rules { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px !important; }
+.rp-hint { font-size: 12px; opacity: .65; margin: 8px 0 0; }
+.rp-edit { font: inherit; font-size: 11px; padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); background: transparent; color: inherit; opacity: .55; cursor: pointer; align-self: center; }
+.rp-edit:hover { opacity: 1; }
+.msg.user .rp-edit { margin-left: 6px; }
+.msg.user { flex-wrap: wrap; }
+.rp-editor { width: min(100%, 720px); flex: 1 1 100%; margin-top: 4px; }
+.rp-editor-actions { display: flex; gap: 6px; margin-top: 6px; }
+.bubble.hidden { display: none; }
+.rp-swipe { display: flex; align-items: center; gap: 6px; font-size: 12px; opacity: .85; margin-top: 4px; }
+.rp-swipe button { font-size: 18px; line-height: 1; width: 28px; height: 26px; border-radius: 8px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); color: inherit; cursor: pointer; }
+.rp-scene-img { display: block; margin-top: 8px; max-width: min(100%, 420px); }
+.rp-scene-img img { display: block; width: 100%; border-radius: 12px; }
+@media (max-width: 480px) {
+  .rp-panel { align-items: flex-end; padding: 0; }
+  .rp-panel-card { width: 100%; max-height: 88vh; border-radius: 14px 14px 0 0; }
+  .rp-chip, .rp-btn { padding: 6px 9px; font-size: 12px; }
+  .rp-list li { flex-wrap: wrap; }
+  .rp-scene-img { max-width: 100%; }
+}
