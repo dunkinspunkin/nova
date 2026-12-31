@@ -1,4 +1,4 @@
-const CACHE = "nova-phone-shell-v5";
+const CACHE = "nova-phone-shell-v6";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./phone-bridge.js", "./phone.css", "./app.js", "./style.css", "./nova-192.png", "./nova-512.png"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

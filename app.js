@@ -1318,7 +1318,8 @@ async function selectSession(sid) {
     return;
   }
   for (const m of msgs) {
-    appendMessage(m.role, m.content, m.tool_events || []);
+    const rendered = appendMessage(m.role, m.content, m.tool_events || []);
+    if (m.profile_update && window.renderProfileUpdate) renderProfileUpdate(rendered.wrap, m.profile_update);
   }
   updateRegenerateButtons();
   const lastFileTask = feed.lastElementChild;
@@ -2339,8 +2340,14 @@ async function sendMessage(opts = null) {
           if (!asst.toolList.parentNode) asst.wrap.insertBefore(asst.toolList, asst.bubble);
           upsertToolEvent(asst.toolList, ev, false);
           scrollToBottom();
+        } else if (ev.type === "profile_updated") {
+          window.dispatchEvent(new Event("shared-profiles-changed"));
         } else if (ev.type === "done") {
           sawDone = true;
+          if (ev.profile_update && window.renderProfileUpdate) {
+            renderProfileUpdate(asst.wrap, ev.profile_update);
+            window.dispatchEvent(new Event("shared-profiles-changed"));
+          }
           if (ev.session_id && state.sessionId === ev.session_id) doneViewedSession = ev.session_id;
           const undoEvent = (ev.tool_events || []).find((e) => e && e.name === "undo_code" && e.ok);
           if (undoEvent) {
