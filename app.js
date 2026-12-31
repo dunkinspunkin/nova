@@ -3491,7 +3491,7 @@ function appendUserScreenPill(wrap, url, live) {
     for (const el of leftControls) {
       if (visible(el)) left = Math.max(left, el.getBoundingClientRect().right + 8);
     }
-    const rightControls = stacked ? [$("mobileNewChatBtn")] : [$("mobileNewChatBtn"), actions];
+    const rightControls = [actions];
     for (const el of rightControls) {
       if (visible(el)) right = Math.min(right, el.getBoundingClientRect().left - 8);
     }

@@ -72,3 +72,23 @@
 @media (max-width: 768px) {
   .drawer { width: 100%; max-width: 100%; }
 }
+
+/* Phone header: one row with menu, brand and settings. */
+.main > .topbar.topbar-stacked,
+.main > .topbar {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: 1fr;
+  row-gap: 0;
+}
+.main > .topbar.topbar-stacked {
+  padding-top: max(6px, env(safe-area-inset-top));
+  padding-bottom: 6px;
+  min-height: 56px;
+}
+.main > .topbar.topbar-stacked .topbar-actions,
+.main > .topbar .topbar-actions {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  flex-wrap: nowrap;
+}
