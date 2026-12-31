@@ -110,6 +110,18 @@
     status.style.color = error ? "#ff7b7b" : "";
   }
 
+  function syncLegacyInputs() {
+    if (!data) return;
+    const birthday = data.owner.custom.find(c => c.label.trim().toLowerCase() === "birthday");
+    const values = {
+      profName: data.her.name,
+      profAge: data.her.age,
+      profBirthday: data.her.birthday,
+      profUserName: data.owner.name
+    };
+    Object.entries(values).forEach(([id, value]) => { if ($(id)) $(id).value = value; });
+  }
+
   function flush(who) {
     clearTimeout(timers[who]);
     delete timers[who];
@@ -145,6 +157,13 @@
     else timers[who] = setTimeout(() => flush(who), 200);
   }
   function flushAll() { ["owner","her"].forEach(flush); return chain; }
+
+  window.addEventListener("submit", e => {
+    if (e.target && e.target.id === "profileForm") {
+      flushAll();
+      syncLegacyInputs();
+    }
+  }, true);
   window.flushSharedProfiles = flushAll;
 
   function input(value, placeholder, label, onChange, who) {
