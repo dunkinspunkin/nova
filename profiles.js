@@ -37,6 +37,7 @@
     ".profile-update-error{flex-basis:100%;color:#ff7b7b}" +
     "@media(max-width:480px){.shared-profile-permission-field label,.shared-profile-permission-field #profileEditPermission{width:100%;box-sizing:border-box}.shared-profile-permission-field{gap:8px}}" +
     "@media(max-width:380px){.shared-profile-grid{grid-template-columns:minmax(0,1fr)}.shared-profile-custom{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px;gap:6px}}";
+  style.textContent += "\n#settingsModal #sharedProfiles{--pf-pad:20px;display:flex;flex-direction:column;gap:16px;margin-top:4px;min-width:0;width:100%;box-sizing:border-box}\n#settingsModal #sharedProfiles [hidden]{display:none!important}\n#settingsModal #sharedProfiles .shared-profiles-title{min-height:24px;align-items:center}\n#settingsModal #sharedProfiles .shared-profiles-title h4{font-size:16px;font-weight:650;line-height:24px;margin:0;color:var(--text,#eceef2)}\n#settingsModal #sharedProfiles .shared-profiles-status{font-size:12px;line-height:18px;color:var(--muted,#8e96a8);opacity:1}\n#settingsModal #sharedProfiles .shared-profile,#settingsModal #sharedProfiles .shared-profile-permission{box-sizing:border-box;width:100%;margin:0;padding:var(--pf-pad);border:1px solid var(--border,#343844);border-radius:12px;background:var(--surface,#15171c);min-width:0}\n#settingsModal #sharedProfiles .shared-profile{display:flex;flex-direction:column;gap:16px}\n#settingsModal #sharedProfiles .shared-profile-header{display:flex;align-items:center;gap:10px;min-width:0}\n#settingsModal #sharedProfiles .shared-profile-avatar{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:rgba(108,140,255,.14);color:var(--accent,#6c8cff);font-size:13px;font-weight:650;line-height:1}\n#settingsModal #sharedProfiles .shared-profile h5{margin:0;padding:0;font-size:15px;font-weight:600;line-height:22px;color:var(--text,#eceef2);overflow-wrap:anywhere}\n#settingsModal #sharedProfiles .shared-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:0;margin:0;padding:0}\n#settingsModal #sharedProfiles .shared-profile .shared-profile-fixed,#settingsModal #sharedProfiles .shared-profile-custom{display:flex;flex-direction:column;gap:6px;min-width:0;margin:0;padding:0}\n#settingsModal #sharedProfiles .shared-profile label{margin:0;text-align:left}\n#settingsModal #sharedProfiles .shared-profile .shared-profile-fixed>span:first-child,\n#settingsModal #sharedProfiles .shared-profile .shared-profile-custom-name>span:first-child{display:block;margin:0;padding:0;font-size:12.5px;font-weight:500;line-height:22px;color:var(--muted,#8e96a8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n#settingsModal #sharedProfiles .shared-profile .shared-profile-fixed>span:first-child{height:22px;box-sizing:border-box}\n#settingsModal #sharedProfiles .shared-profile input{display:block;width:100%;min-width:0;box-sizing:border-box;height:40px;min-height:40px;margin:0;padding:8px 12px;border:1px solid var(--border,#343844);border-radius:9px;background:var(--bg,#0e0f12);color:var(--text,#eceef2);font-family:inherit;font-size:14px;line-height:22px}\n#settingsModal #sharedProfiles .shared-profile input::placeholder{color:var(--muted,#8e96a8);opacity:.8}\n#settingsModal #sharedProfiles .shared-profile-labelbar{display:flex;align-items:center;gap:4px;height:22px;min-width:0}\n#settingsModal #sharedProfiles .shared-profile .shared-profile-custom-name{display:block;flex:1 1 auto;min-width:0;padding:0;cursor:pointer}\n#settingsModal #sharedProfiles .shared-profile input.shared-custom-label{flex:1 1 auto;height:22px;min-height:22px;padding:0 6px;font-size:12.5px;line-height:20px;border-radius:5px}\n#settingsModal #sharedProfiles .shared-profile-actions{display:flex;align-items:center;gap:2px;flex:0 0 auto;opacity:0;pointer-events:none;transition:opacity .12s ease}\n@media(hover:hover){#settingsModal #sharedProfiles .shared-profile-custom:hover .shared-profile-actions{opacity:1;pointer-events:auto}}\n#settingsModal #sharedProfiles .shared-profile-custom:focus-within .shared-profile-actions,\n#settingsModal #sharedProfiles .shared-profile-custom.is-active .shared-profile-actions{opacity:1;pointer-events:auto}\n#settingsModal #sharedProfiles button.shared-profile-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;height:22px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:5px;background:transparent;color:var(--muted,#8e96a8);box-shadow:none;cursor:pointer}\n#settingsModal #sharedProfiles .shared-profile-icon svg{width:13px;height:13px;display:block;pointer-events:none}\n#settingsModal #sharedProfiles button.shared-profile-rename:hover{background:var(--surface-2,#1c1f26);color:var(--text,#eceef2)}\n#settingsModal #sharedProfiles button.shared-profile-remove:hover{background:rgba(255,123,123,.12);color:#ff7b7b}\n#settingsModal #sharedProfiles button.shared-profile-add{display:flex;align-items:center;justify-content:center;align-self:stretch;width:100%;min-width:0;box-sizing:border-box;height:40px;min-height:40px;margin:0;padding:8px 12px;border:1px dashed var(--border,#343844);border-radius:9px;background:transparent;color:var(--muted,#8e96a8);font:inherit;font-size:13px;font-weight:500;box-shadow:none;cursor:pointer}\n#settingsModal #sharedProfiles button.shared-profile-add:hover{border-color:var(--accent,#6c8cff);color:var(--accent,#6c8cff);background:rgba(108,140,255,.06)}\n#settingsModal #sharedProfiles .shared-profile-draft{display:flex;flex-direction:column;gap:12px;padding:14px;border:1px dashed var(--border,#343844);border-radius:10px;min-width:0;box-sizing:border-box}\n#settingsModal #sharedProfiles .shared-profile-draft-buttons{display:flex;justify-content:flex-end;gap:8px}\n#settingsModal #sharedProfiles .shared-profile-draft-buttons button{width:auto;min-height:34px;margin:0;padding:6px 14px;border:1px solid var(--border,#343844);border-radius:8px;background:transparent;color:var(--text,#eceef2);font:inherit;font-size:13px;cursor:pointer}\n#settingsModal #sharedProfiles .shared-profile-draft-buttons .shared-profile-draft-save{background:var(--accent,#6c8cff);border-color:var(--accent,#6c8cff);color:#fff;font-weight:600}\n#settingsModal #sharedProfiles .shared-profile-draft-error{font-size:12px;color:#ff7b7b}\n#settingsModal #sharedProfiles button:focus-visible{outline:2px solid var(--accent,#6c8cff);outline-offset:2px}\n#settingsModal #sharedProfiles .shared-profile-permission{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px}\n#settingsModal #sharedProfiles .shared-profile-permission-field{display:contents}\n#settingsModal #sharedProfiles .shared-profile-permission-field label{grid-column:1;grid-row:1;width:auto;margin:0;padding:0;font-size:14px;font-weight:600;line-height:22px;color:var(--text,#eceef2);align-self:end}\n#settingsModal #sharedProfiles .shared-profile-permission-help{grid-column:1;grid-row:2;margin:0;font-size:12px;line-height:18px;opacity:1;color:var(--muted,#8e96a8);align-self:start}\n#settingsModal #sharedProfiles .shared-profile-permission select{grid-column:2;grid-row:1/3;width:200px;min-width:0;max-width:100%;height:40px;min-height:40px;box-sizing:border-box;margin:0;padding:8px 12px;border:1px solid var(--border,#343844);border-radius:9px;background:var(--bg,#0e0f12);color:var(--text,#eceef2);font-family:inherit;font-size:13px}\n@media(max-width:600px){\n#settingsModal #sharedProfiles{--pf-pad:16px;gap:12px}\n#settingsModal #sharedProfiles .shared-profile,#settingsModal #sharedProfiles .shared-profile-permission{gap:16px}\n#settingsModal #sharedProfiles .shared-profile-grid{grid-template-columns:minmax(0,1fr);gap:16px}\n#settingsModal #sharedProfiles .shared-profile-permission{grid-template-columns:minmax(0,1fr);gap:4px}\n#settingsModal #sharedProfiles .shared-profile-permission-field label{grid-column:1;grid-row:1;width:auto}\n#settingsModal #sharedProfiles .shared-profile-permission-help{grid-column:1;grid-row:2}\n#settingsModal #sharedProfiles .shared-profile-permission select{grid-column:1;grid-row:3;width:100%;margin-top:8px}\n#settingsModal #sharedProfiles button.shared-profile-icon{flex-basis:26px;width:26px;height:22px}\n}\n";
   document.head.appendChild(style);
 
   function el(tag, cls, text) {
@@ -192,56 +193,201 @@
     return i;
   }
 
+  function iconButton(cls, title, paths) {
+    const b = el("button", "shared-profile-icon " + cls);
+    b.type = "button";
+    b.title = title;
+    b.setAttribute("aria-label", title);
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.8");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    paths.forEach(d => {
+      const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      p.setAttribute("d", d);
+      svg.appendChild(p);
+    });
+    b.appendChild(svg);
+    return b;
+  }
+
   function render() {
     root.querySelectorAll(".shared-profile").forEach(n => n.remove());
     ["owner", "her"].forEach(who => {
       const spec = specs[who], p = data[who];
       const section = el("section", "shared-profile");
       section.dataset.profile = who;
-      section.appendChild(el("h5", "", spec.title));
+      const header = el("div", "shared-profile-header");
+      const initial = (p.name || (who === "owner" ? "Y" : "S")).trim().charAt(0).toUpperCase() || (who === "owner" ? "Y" : "S");
+      const avatar = el("span", "shared-profile-avatar", initial);
+      avatar.setAttribute("aria-hidden", "true");
+      header.append(avatar, el("h5", "", spec.title));
+      section.appendChild(header);
       const grid = el("div", "shared-profile-grid");
       spec.fields.forEach(([key, label]) => {
-        const lab = el("label");
+        const lab = el("label", "shared-profile-fixed");
         lab.appendChild(el("span", "", label));
-        const i = input(p[key], "", spec.title + " " + label, v => { p[key] = v; }, who);
+        const i = input(p[key], "", spec.title + " " + label, v => {
+          p[key] = v;
+          if (key === "name") avatar.textContent = v.trim().charAt(0).toUpperCase() || (who === "owner" ? "Y" : "S");
+        }, who);
         i.id = "shared-" + who + "-" + key;
         lab.htmlFor = i.id;
         lab.appendChild(i);
         grid.appendChild(lab);
       });
       section.appendChild(grid);
-      const custom = el("div");
-      section.appendChild(custom);
       p.custom.forEach((c, idx) => {
         const row = el("div", "shared-profile-custom");
+        const bar = el("div", "shared-profile-labelbar");
+        const lab = el("label", "shared-profile-custom-name");
+        const text = el("span", "", c.label || "Untitled field");
+        lab.appendChild(text);
         const l = input(c.label, "Label", spec.title + " custom label", v => { c.label = v; }, who);
         l.className = "shared-custom-label";
         l.maxLength = 80;
-        const v = input(c.value, "Value", spec.title + " custom value", val => { c.value = val; }, who);
+        l.hidden = true;
+        const v = input(c.value, "Value", spec.title + " " + (c.label || "custom value"), val => { c.value = val; }, who);
         v.className = "shared-custom-value";
+        v.id = "shared-" + who + "-custom-" + idx;
         v.maxLength = 500;
-        const rm = el("button", "shared-profile-remove", "×");
-        rm.type = "button";
-        rm.title = "Remove field";
-        rm.setAttribute("aria-label", "Remove custom field");
+        lab.htmlFor = v.id;
+        text.title = c.label;
+
+        const actions = el("div", "shared-profile-actions");
+        const edit = iconButton("shared-profile-rename", "Rename field", ["M12 20h9", "M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"]);
+        const rm = iconButton("shared-profile-remove", "Remove custom field", ["M18 6 6 18", "M6 6l12 12"]);
+        let renaming = false;
+        let previous = c.label;
+
+        function finishRename(focusValue) {
+          if (!renaming) return;
+          renaming = false;
+          if (!c.label.trim() && previous) {
+            c.label = previous;
+            l.value = previous;
+            changed(who, true);
+          }
+          text.textContent = c.label || "Untitled field";
+          text.title = c.label;
+          v.setAttribute("aria-label", spec.title + " " + (c.label || "custom value"));
+          l.hidden = true;
+          lab.hidden = false;
+          actions.hidden = false;
+          flush(who);
+          if (focusValue) v.focus();
+        }
+        edit.addEventListener("click", () => {
+          renaming = true;
+          previous = c.label;
+          l.value = c.label;
+          lab.hidden = true;
+          actions.hidden = true;
+          l.hidden = false;
+          l.focus();
+          l.select();
+        });
+        l.addEventListener("blur", () => finishRename(false));
+        l.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === "Escape") {
+            e.preventDefault();
+            e.stopPropagation();
+            if (e.key === "Escape" && c.label !== previous) {
+              c.label = previous;
+              l.value = previous;
+              changed(who, true);
+            }
+            finishRename(true);
+          }
+        });
         rm.addEventListener("click", () => {
           p.custom.splice(p.custom.indexOf(c), 1);
           changed(who, true);
           render();
         });
-        row.append(l, v, rm);
-        custom.appendChild(row);
+        row.addEventListener("pointerdown", () => {
+          root.querySelectorAll(".shared-profile-custom.is-active").forEach(n => {
+            if (n !== row) n.classList.remove("is-active");
+          });
+          row.classList.add("is-active");
+        });
+        actions.append(edit, rm);
+        bar.append(lab, l, actions);
+        row.append(bar, v);
+        grid.appendChild(row);
       });
+
       const add = el("button", "btn-ghost shared-profile-add", "+ Add field");
       add.type = "button";
-      add.addEventListener("click", () => {
+      const openAdd = () => {
         if (p.custom.length >= 50) return;
-        p.custom.push({ label: "", value: "" });
-        changed(who, true);
-        render();
-        const labels = root.querySelectorAll('[data-profile="' + who + '"] .shared-custom-label');
-        if (labels.length) labels[labels.length - 1].focus();
-      });
+        const draft = el("div", "shared-profile-draft");
+        const fields = el("div", "shared-profile-grid");
+        function draftField(label, placeholder, max, suffix) {
+          const wrap = el("label", "shared-profile-fixed");
+          wrap.appendChild(el("span", "", label));
+          const i = el("input", "shared-draft-" + suffix);
+          i.type = "text";
+          i.placeholder = placeholder;
+          i.maxLength = max;
+          i.autocomplete = "off";
+          i.id = "shared-" + who + "-draft-" + suffix;
+          wrap.htmlFor = i.id;
+          wrap.appendChild(i);
+          fields.appendChild(wrap);
+          return i;
+        }
+        const name = draftField("Label", "Field name", 80, "label");
+        const value = draftField("Value", "Field value", 500, "value");
+        const error = el("div", "shared-profile-draft-error");
+        error.setAttribute("role", "alert");
+        error.hidden = true;
+        const buttons = el("div", "shared-profile-draft-buttons");
+        const cancel = el("button", "shared-profile-draft-cancel", "Cancel");
+        const save = el("button", "shared-profile-draft-save", "Add field");
+        cancel.type = save.type = "button";
+        function cancelAdd() {
+          draft.remove();
+          add.hidden = false;
+          add.focus();
+        }
+        function saveAdd() {
+          if (!name.value.trim()) {
+            error.textContent = "Enter a label for this field.";
+            error.hidden = false;
+            name.focus();
+            return;
+          }
+          if (p.custom.length >= 50) return;
+          p.custom.push({ label: name.value.trim(), value: value.value });
+          changed(who, true);
+          render();
+          const saved = root.querySelector("#shared-" + who + "-custom-" + (p.custom.length - 1));
+          if (saved) saved.focus();
+        }
+        cancel.addEventListener("click", cancelAdd);
+        save.addEventListener("click", saveAdd);
+        name.addEventListener("input", () => { error.hidden = true; });
+        draft.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === "Escape") {
+            e.preventDefault();
+            e.stopPropagation();
+            if (e.key === "Escape") cancelAdd();
+            else if (e.target === name) value.focus();
+            else if (e.target === value) saveAdd();
+          }
+        });
+        buttons.append(cancel, save);
+        draft.append(fields, error, buttons);
+        add.hidden = true;
+        section.appendChild(draft);
+        name.focus();
+      };
+      add.addEventListener("click", openAdd);
       section.appendChild(add);
       root.appendChild(section);
     });
@@ -265,6 +411,12 @@
       setStatus("Couldn't load profiles.", true);
     }
   }
+
+  document.addEventListener("pointerdown", e => {
+    root.querySelectorAll(".shared-profile-custom.is-active").forEach(n => {
+      if (!n.contains(e.target)) n.classList.remove("is-active");
+    });
+  });
 
   let wasOpen = !modal.classList.contains("hidden");
   new MutationObserver(() => {
