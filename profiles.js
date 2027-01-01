@@ -458,8 +458,8 @@
     savedPermission = mode === "shared" ? "shared" : "owner";
     permissionSelect.value = savedPermission;
     permissionHelp.textContent = savedPermission === "shared"
-      ? "Shin Ryujin can update profiles when you ask or when you mention a new fact in chat."
-      : "Only you can edit these profiles. Shin Ryujin can read them.";
+      ? "Shin Ryujin can update both profiles from chat."
+      : "Only you can edit your profile from chat. Shin Ryujin can always update her own profile from conversation.";
   }
   showPermission("owner");
 
